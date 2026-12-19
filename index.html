@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài học tiếng Thái</title>
+<meta name="claude:search" content="Khóa tự học tiếng Thái cho người Việt gồm 6 chặng và 37 bài học (chặng 1 là 21 ngày đọc viết), từ thanh điệu, bảng chữ cái đến đọc báo. Mỗi bài có giải thích, bảng từ vựng có nút nghe và bài tập tương tác: chọn thanh điệu, trắc nghiệm, sắp xếp câu, nối từ, có chấm điểm. Chữ Thái hiển thị kiểu vuông không đầu tròn, kèm kiểu có đầu tròn cỡ nhỏ. Giống một sách giáo trình ngoại ngữ kèm sách bài tập trực tuyến.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Kanit:wght@400;600&family=Noto+Sans+Thai+Looped:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170d0e);--ink:light-dark(#1d1213,#f6ece6);--mute:light-dark(#6b5a58,#bfaea8);
+--red:#a3231c;--red2:light-dark(#a3231c,#5e1410);--gold:#e5a823;--hi:light-dark(#a3231c,#f0b54a);
+--card:light-dark(#fbf3ee,#24171a);--line:light-dark(#ead9d0,#3a2a2c);
+--ok:light-dark(#0e6b57,#4fc3a3);--okbg:light-dark(#e2f3ec,#123129);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe4e1,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro","Kanit",system-ui,sans-serif;overflow-x:clip}
+.th{font-family:"Kanit","Be Vietnam Pro",sans-serif}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(32px,4.6vw,48px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;margin:28px 0 10px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header.band{background:var(--red2);color:#fff6ec;padding-bottom:0}
+.top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end}
+.top p{margin:8px 0 0;color:#f5dcd0;max-width:38em}
+.top .all{font-size:15px;color:#f1cfc2;text-align:right}
+.top .all b{display:block;font-size:30px;color:var(--gold);line-height:1}
+#tabs{display:flex;gap:6px;margin-top:24px;overflow-x:auto;scrollbar-width:none}
+#tabs button{flex:none;border:0;background:#ffffff1c;color:#fff6ec;border-radius:12px 12px 0 0;padding:10px 16px 12px;text-align:left;min-height:44px}
+#tabs button b{font:700 22px "Kanit",sans-serif;margin-right:8px;vertical-align:-2px}
+#tabs button small{display:block;font-size:13px;opacity:.8}
+#tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+#tabs button[aria-selected=true] small{color:var(--mute);opacity:1}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+#list{display:flex;flex-direction:column;gap:6px;position:sticky;top:16px;align-self:start}
+#list button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;min-height:44px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px}
+#list button:hover{background:var(--card)}
+#list button[aria-current=true]{background:var(--card);font-weight:600}
+#list i{font-style:normal;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+#list .full i{background:var(--gold);border-color:var(--gold);color:#3a1d00}
+#list .part i{border-color:var(--gold);color:var(--ink)}
+#list small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.lead{font-size:18px;max-width:42em;margin:12px 0 0}
+.when{color:var(--hi);font-weight:600;font-size:15px}
+.txt{max-width:52em}
+.txt p{margin:0 0 10px}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.th,.big{font-size:1.35em}
+.loop{display:block;font:400 .58em/1.4 "Noto Sans Thai Looped",serif;color:var(--mute);white-space:nowrap}
+td.th .loop{font-size:.7em}
+.note{font-size:14.5px;color:var(--mute);margin:0 0 8px;max-width:46em}
+.grid{font:18px/2 "Kanit",sans-serif;background:var(--card);border-radius:10px;padding:10px 14px;margin:8px 0}
+.dlg p{background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 8px}
+.dlg i{color:var(--mute)}
+.read{background:var(--card);border-radius:14px;padding:18px 20px;margin:18px 0;font:21px/1.9 "Kanit",sans-serif}
+.read .vi{font:16px/1.6 "Be Vietnam Pro",sans-serif;color:var(--mute);border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:30px;padding:9px 16px;min-height:44px;font-size:15px;font-weight:600}
+.btn.pri{background:var(--red);color:#fff;border-color:var(--red)}
+.say{border:0;background:transparent;width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;color:var(--hi);vertical-align:middle}
+.say:hover{background:var(--card)}
+.say svg{width:20px;height:20px}
+.voc td:first-child{font:20px "Kanit",sans-serif;white-space:nowrap}
+.voc td:nth-child(2){color:var(--hi);font-style:italic}
+.voc td:last-child{width:44px;padding:0}
+.exhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:3px solid var(--red)}
+.exhead h3{margin:0;font-size:26px}
+.score{font-size:15px;color:var(--mute)}
+.score b{font-size:22px;color:var(--ink)}
+ol.ex{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px;counter-reset:q}
+ol.ex>li{background:var(--card);border-radius:14px;padding:16px 18px;counter-increment:q}
+.q{margin:0 0 12px}
+.q::before{content:"Câu " counter(q) ". ";font-weight:800;color:var(--hi)}
+.word{font:34px/1.2 "Kanit",sans-serif;display:flex;align-items:center;gap:10px;margin:-4px 0 10px}
+.word em{font:italic 18px "Be Vietnam Pro",sans-serif;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.opts button,.chips button,.mt button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;text-align:left}
+.opts button:hover:not(:disabled),.chips button:hover,.mt button:hover:not(:disabled){border-color:var(--hi)}
+.opts button:disabled{cursor:default}
+.opts .ok,.mt .ok{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.opts .no{background:var(--nobg);border-color:var(--no)}
+.fb{margin:10px 0 0;font-size:15px}
+.fb b.y{color:var(--ok)}.fb b.n{color:var(--no)}
+.slot{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.slot button,.chips button{font:20px "Kanit",sans-serif;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;min-height:44px}
+.slot.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.slot.no{border-style:solid;border-color:var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mt .col{display:grid;gap:8px;align-content:start}
+.mt .l{font:20px "Kanit",sans-serif}
+.mt .r.lp{font:22px "Noto Sans Thai Looped",serif}
+.opts button small{display:block;font-size:.78em;color:var(--mute);font-weight:400}
+.looped{font-family:"Noto Sans Thai Looped",serif}
+.fontcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.fontcmp>div{background:var(--card);border-radius:12px;padding:12px 14px}
+.fontcmp small{display:block;color:var(--mute);font-size:13px}
+.fontcmp .th,.fontcmp .looped{font-size:26px;line-height:1.6}
+.mt .sel{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi)}
+.mt .bad{background:var(--nobg);border-color:var(--no)}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;max-width:calc(100% - 32px);display:none;z-index:9}
+footer.band{background:var(--red2);color:#f5dcd0;font-size:15px}
+footer p{margin:0 0 6px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}#list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}#list button{flex:none;width:220px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body.locked{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:20;background:var(--red,#a3231c);display:grid;place-items:center;padding:20px;overflow:auto}
+#gate[hidden]{display:none}
+#gate .gcard{background:var(--bg,#fffaf3);color:var(--ink,#2a1714);border-radius:20px;padding:30px 26px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 50px #0004}
+#gate .gth{font:600 46px/1.2 "Kanit",sans-serif;color:var(--red,#a3231c)}
+#gate .gth small{display:block;font:400 18px/1.4 "Noto Sans Thai Looped",serif;color:var(--mute,#7a6560)}
+#gate h2{margin:10px 0 8px;font-size:24px}
+#gate p{margin:0 0 18px;color:var(--mute,#7a6560)}
+#gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:12px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
+#gbtn:disabled{opacity:.6;cursor:default}
+#gmsg{margin:14px 0 0!important;font-size:14px;min-height:1em}
+#gate .glinks{margin:18px 0 0;font-size:14px}
+#gate .glinks a{color:var(--red,#a3231c)}
+#who{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:14px;margin:0 0 10px;min-height:0;flex-wrap:wrap}
+#who:empty{display:none}
+#who img{width:28px;height:28px;border-radius:50%}
+#who button{background:transparent;color:inherit;border:1px solid #ffffff80;border-radius:20px;padding:4px 12px;font:inherit;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body class="locked">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+ <div class="gcard">
+  <div class="gth">สวัสดี<small>สวัสดี</small></div>
+  <h2 id="gtitle">Tự học tiếng Thái</h2>
+  <p>Đăng nhập bằng tài khoản Google (Gmail) để vào học. Kết quả bài tập lưu vào tài khoản của bạn, mở trên điện thoại hay máy tính đều thấy.</p>
+  <button id="gbtn" type="button" disabled><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Đang kiểm tra đăng nhập…</span></button>
+  <p id="gmsg" role="status"></p>
+  <p class="glinks"><a href="lo-trinh.html">Xem lộ trình trước khi đăng nhập</a></p>
+ </div>
+</div>
+
+<header class="band">
+ <div class="wrap">
+  <div id="who"></div>
+  <div class="top">
+   <div>
+    <h1>Bài học tiếng Thái</h1>
+    <p>37 bài theo 6 chặng; chặng 1 là 21 ngày đọc viết. Phiên âm ghi bằng chữ Việt: ngang, huyền / nặng, sắc, hỏi, và thanh cao viết <b>^</b> sau âm tiết (maa^). Đọc giải thích, nghe từ vựng, rồi làm bài tập ngay bên dưới.</p>
+   </div>
+   <div class="all"><b id="allp">0/0</b>câu đã làm đúng</div>
+  </div>
+  <div id="tabs" role="tablist" aria-label="Các chặng"></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap layout">
+  <nav id="list" aria-label="Bài học trong chặng"></nav>
+  <article id="lesson"></article>
+ </div>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p>Xem lại toàn cảnh: <a href="lo-trinh.html">Lộ trình tự học tiếng Thái</a>.</p>
+ <p>Thứ tự bài và cách phiên âm của chặng 1 dựa theo series "21 ngày tự học tiếng Thái" của Cát Ngọc; lời giải thích, ví dụ và bài tập là nội dung tự soạn.</p>
+ <p>Phiếu bài tập PDF để in, có đáp án ở trang cuối: <a href="pdf/Chang-1-21-ngay-doc-viet-tieng-Thai.pdf" target="_blank" rel="noopener">Chặng 1</a> · <a href="pdf/Chang-2-On-chac-bang-chu-cai-va-luat-thanh.pdf" target="_blank" rel="noopener">Chặng 2</a> · <a href="pdf/Chang-3-Giao-tiep-sinh-ton-A1.pdf" target="_blank" rel="noopener">Chặng 3</a> · <a href="pdf/Chang-4-Ngu-phap-nen-A2.pdf" target="_blank" rel="noopener">Chặng 4</a> · <a href="pdf/Chang-5-Trung-cap-B1.pdf" target="_blank" rel="noopener">Chặng 5</a> · <a href="pdf/Chang-6-Nang-cao-B2-tro-len.pdf" target="_blank" rel="noopener">Chặng 6</a>.</p>
+ <p>Nút nghe dùng giọng đọc tiếng Thái có sẵn trên thiết bị của bạn. Nếu không nghe được, hãy cài giọng Thái trong cài đặt ngôn ngữ của điện thoại hoặc máy tính.</p>
+ <p style="margin-top:14px"><button class="btn" id="reset" type="button" style="background:transparent;color:#fff;border-color:#ffffff66">Xoá toàn bộ kết quả</button></p>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<script src="firebase-config.js"></script>
+<script src="content.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const KEY='thai-lessons-v2';
+let st={r:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.r)st=v}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){};try{window.thaiSync&&window.thaiSync(st,cur)}catch(e){}};
+const hot=window.claude?.hot;
+let cur={s:0,l:0};
+const lid=(s,l)=>`s${s+1}-l${l+1}`;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TONE_EX=['kaa','kàa · kạ','kaa^','káa','kảa'];
+const strip=h=>h.replace(/<[^>]+>/g,'');
+
+// ---- speech ----
+let thVoice=null;
+const pickVoice=()=>{try{thVoice=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
+function say(text){
+ if(!('speechSynthesis' in window)){toast('Trình duyệt này không hỗ trợ đọc thành tiếng.');return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='th-TH';u.rate=.8;if(thVoice)u.voice=thVoice;speechSynthesis.speak(u);
+  if(!thVoice)toast('Chưa thấy giọng đọc tiếng Thái trên thiết bị; âm thanh có thể không đúng.')}catch(e){toast('Không phát được âm thanh.')}
+}
+const sayBtn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="Nghe ${esc(t)}">${SPK}</button>`;
+
+// ---- progress ----
+const res=(s,l)=>st.r[lid(s,l)]||{};
+const lessonScore=(s,l)=>{const r=res(s,l),n=STAGES[s].lessons[l].ex.length;let ok=0,done=0;for(const k in r){done++;if(r[k])ok++}return{ok,done,n}};
+function totals(){let ok=0,n=0;STAGES.forEach((S,s)=>S.lessons.forEach((L,l)=>{const x=lessonScore(s,l);ok+=x.ok;n+=x.n}));$('allp').textContent=`${ok}/${n}`}
+function record(i,good){const k=lid(cur.s,cur.l);(st.r[k]=st.r[k]||{});if(!(i in st.r[k])){st.r[k][i]=good?1:0;save();renderScore();renderList();totals()}}
+
+// ---- render ----
+function renderTabs(){
+ $('tabs').innerHTML=STAGES.map((S,s)=>{let ok=0,n=0;S.lessons.forEach((L,l)=>{const x=lessonScore(s,l);ok+=x.ok;n+=x.n});
+  return `<button type="button" role="tab" aria-selected="${s===cur.s}" data-s="${s}"><b>${S.n}</b>${S.title}<small>${S.when} · ${ok}/${n} đúng</small></button>`}).join('');
+}
+function renderList(){
+ const S=STAGES[cur.s];
+ $('list').innerHTML=S.lessons.map((L,l)=>{const x=lessonScore(cur.s,l);const c=x.done===x.n?'full':x.done?'part':'';
+  return `<button type="button" class="${c}" data-l="${l}" aria-current="${l===cur.l}"><i>${l+1}</i><span>${L.title}<small>${x.done?`${x.ok}/${x.n} đúng`:`${x.n} câu`}</small></span></button>`}).join('');
+}
+function renderScore(){const x=lessonScore(cur.s,cur.l);const e=$('score');if(e)e.innerHTML=`<b>${x.ok}/${x.n}</b> đúng · đã làm ${x.done}/${x.n}`}
+
+function exHTML(e,i,r){
+ const done=i in r;
+ if(e.t==='tone'||e.t==='mc'){
+  const opts=e.t==='tone'?TONES.map((t,k)=>[`${t}<small>${TONE_EX[k]}</small>`,k]):shuf(e.o.map((o,k)=>[o,k]));
+  const head=e.t==='tone'?`<p class="q">Từ này mang thanh gì?</p><div class="word"><span>${e.w}<span class="loop">${e.w}</span></span>${e.r?`<em>${e.r}</em>`:''}${sayBtn(e.w)}</div>`:`<p class="q">${e.q}</p>`;
+  return `<li data-i="${i}" data-t="${e.t}">${head}<div class="opts">${opts.map(([o,k])=>`<button type="button" data-k="${k}" ${done?'disabled':''} class="${done&&k===e.a?'ok':''}">${o}</button>`).join('')}</div><div class="fb">${done?fb(e,r[i]):''}</div></li>`;
+ }
+ if(e.t==='order'){
+  return `<li data-i="${i}" data-t="order"><p class="q">Sắp xếp thành câu: <b>${e.q}</b></p><div class="slot ${done?'ok':''}">${done?e.w.map(w=>`<button type="button" disabled>${w}</button>`).join(''):''}</div><div class="chips">${done?'':shuf(e.w.map((w,k)=>[w,k])).map(([w,k])=>`<button type="button" data-k="${k}">${w}</button>`).join('')}</div>${done?`<div class="fb">${fb(e,r[i])}</div>`:`<div class="row"><button class="btn pri" type="button" data-act="check">Kiểm tra</button><button class="btn" type="button" data-act="clear">Làm lại</button>${sayBtn(e.w.join(''))}</div><div class="fb"></div>`}</li>`;
+ }
+ if(e.t==='match'){
+  const L=e.p.map((p,k)=>[p[0],k]),R=shuf(e.p.map((p,k)=>[p[1],k]));
+  return `<li data-i="${i}" data-t="match"><p class="q">${e.f?'Nối chữ kiểu vuông (trái) với cùng chữ đó ở kiểu có đầu tròn (phải).':'Nối từ tiếng Thái với nghĩa: chạm một ô bên trái rồi một ô bên phải.'}</p><div class="mt"><div class="col">${L.map(([t,k])=>`<button type="button" class="l ${done?'ok':''}" data-k="${k}" ${done?'disabled':''}>${t}</button>`).join('')}</div><div class="col">${(done?e.p.map((p,k)=>[p[1],k]):R).map(([t,k])=>`<button type="button" class="r ${e.f?'lp':''} ${done?'ok':''}" data-k="${k}" ${done?'disabled':''}>${t}</button>`).join('')}</div></div><div class="fb">${done?fb(e,r[i]):''}</div></li>`;
+ }
+}
+function fb(e,good){
+ const ans=e.t==='tone'?`Đáp án: ${TONES[e.a]}.`:e.t==='mc'?`Đáp án: ${e.o[e.a]}.`:e.t==='order'?`<span class="th">${e.w.join(' ')}</span>`:'';
+ return `<b class="${good?'y':'n'}">${good?'Đúng':'Chưa đúng'}</b> ${e.t==='match'?(good?'— nối đúng hết ngay lần đầu.':'— đã nối xong, có lần chọn sai.'):ans} ${e.e||''}`;
+}
+
+function renderLesson(){
+ const S=STAGES[cur.s],L=S.lessons[cur.l],r=res(cur.s,cur.l);
+ const prev=cur.l>0?[cur.s,cur.l-1]:cur.s>0?[cur.s-1,STAGES[cur.s-1].lessons.length-1]:null;
+ const next=cur.l<S.lessons.length-1?[cur.s,cur.l+1]:cur.s<STAGES.length-1?[cur.s+1,0]:null;
+ const nm=p=>STAGES[p[0]].lessons[p[1]].title;
+ $('lesson').innerHTML=`
+  <div class="when">Chặng ${cur.s+1} · Bài ${cur.l+1}</div>
+  <h2>${L.title}</h2>
+  <p class="lead">${L.intro}</p>
+  ${L.reading?`<div class="read"><div>${L.reading.th} ${sayBtn(L.reading.th)}</div><div class="vi" id="vi" hidden>${L.reading.vi}</div><button class="btn" type="button" id="tvi" style="margin-top:10px">Hiện bản dịch</button></div>`:''}
+  <div class="txt">${L.sec.map(([h,b])=>`<h3>${h}</h3><div>${b.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>')}</div>`).join('')}</div>
+  <h3>Từ vựng</h3>
+  <p class="note">Chữ lớn là kiểu vuông, không có đầu tròn, hay gặp trên biển hiệu, bao bì và màn hình. Chữ nhỏ bên dưới là kiểu có đầu tròn như trong sách giáo khoa. Hãy tập đọc được cả hai.</p>
+  <div class="tw"><table class="voc"><thead><tr><th>Tiếng Thái</th><th>Phiên âm</th><th>Nghĩa</th><th></th></tr></thead><tbody>${L.vocab.map(v=>`<tr><td>${v[0]}<span class="loop">${v[0]}</span></td><td>${v[1]}</td><td>${v[2]}</td><td>${sayBtn(v[0])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="exhead"><h3>Luyện tập</h3><span class="score" id="score"></span></div>
+  <ol class="ex" id="ex">${L.ex.map((e,i)=>exHTML(e,i,r)).join('')}</ol>
+  <div class="next">${prev?`<button class="btn" type="button" data-go="${prev}">← ${nm(prev)}</button>`:'<span></span>'}<button class="btn" type="button" id="redo">Làm lại bài tập này</button>${next?`<button class="btn pri" type="button" data-go="${next}">${nm(next)} →</button>`:''}</div>`;
+ document.querySelectorAll('#lesson td.th').forEach(td=>td.insertAdjacentHTML('beforeend',`<span class="loop">${td.innerHTML}</span>`));
+ renderScore();
+}
+function go(s,l,push=true){
+ cur={s,l};renderTabs();renderList();renderLesson();
+ if(push){try{history.replaceState(null,'','#'+lid(s,l))}catch(e){location.hash=lid(s,l)}}
+ const sel=$('tabs').querySelector('[aria-selected=true]');sel&&sel.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function fromHash(){const m=/^#s(\d+)-l(\d+)$/.exec(location.hash);if(m){const s=+m[1]-1,l=+m[2]-1;if(STAGES[s]&&STAGES[s].lessons[l])return[s,l]}return null}
+
+// ---- events ----
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s,0)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){go(cur.s,+b.dataset.l);$('lesson').scrollIntoView({block:'start'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+$('lesson').addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){const[s,l]=g.dataset.go.split(',').map(Number);go(s,l);scrollTo(0,0);return}
+ if(e.target.id==='tvi'){const v=$('vi');v.hidden=!v.hidden;e.target.textContent=v.hidden?'Hiện bản dịch':'Ẩn bản dịch';return}
+ if(e.target.id==='redo'){delete st.r[lid(cur.s,cur.l)];save();go(cur.s,cur.l);totals();return}
+ const li=e.target.closest('li[data-i]');if(!li)return;
+ const i=+li.dataset.i,E=STAGES[cur.s].lessons[cur.l].ex[i],b=e.target.closest('button');if(!b||b.disabled||b.dataset.say)return;
+ if(E.t==='tone'||E.t==='mc'){
+  const k=+b.dataset.k,good=k===E.a;
+  li.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.k===E.a)x.classList.add('ok')});
+  if(!good)b.classList.add('no');
+  li.querySelector('.fb').innerHTML=fb(E,good);record(i,good);
+ }else if(E.t==='order'){
+  const slot=li.querySelector('.slot'),chips=li.querySelector('.chips');
+  if(b.parentElement===chips){slot.appendChild(b);slot.classList.remove('no')}
+  else if(b.parentElement===slot){chips.appendChild(b);slot.classList.remove('no')}
+  else if(b.dataset.act==='clear'){[...slot.children].forEach(c=>chips.appendChild(c));slot.classList.remove('no');li.querySelector('.fb').textContent=''}
+  else if(b.dataset.act==='check'){
+   const ans=[...slot.children].map(c=>+c.dataset.k);
+   if(ans.length<E.w.length){li.querySelector('.fb').textContent='Hãy dùng hết các từ.';return}
+   const good=ans.every((k,j)=>k===j)||ans.map(k=>E.w[k]).join('')===E.w.join('');
+   if(good){slot.classList.add('ok');slot.querySelectorAll('button').forEach(c=>c.disabled=true);li.querySelector('.row').remove();li.querySelector('.fb').innerHTML=fb(E,true);record(i,true)}
+   else{slot.classList.add('no');li.querySelector('.fb').innerHTML='<b class="n">Chưa đúng</b> — thử sắp xếp lại.';record(i,false)}
+  }
+ }else if(E.t==='match'){
+  const side=b.classList.contains('l')?'l':'r';
+  li.querySelectorAll('.'+side+'.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+  const a=li.querySelector('.l.sel'),c=li.querySelector('.r.sel');
+  if(a&&c){
+   if(a.dataset.k===c.dataset.k){[a,c].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});}
+   else{li.dataset.miss=1;[a,c].forEach(x=>{x.classList.remove('sel');x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),600)})}
+   if(!li.querySelector('.l:not(:disabled)')){const good=!li.dataset.miss;li.querySelector('.fb').innerHTML=fb(E,good);record(i,good)}
+  }
+ }
+});
+$('reset').addEventListener('click',()=>{if($('reset').dataset.c){st={r:{}};save();go(cur.s,cur.l);totals();$('reset').textContent='Xoá toàn bộ kết quả';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Bấm lần nữa để xoá'}});
+addEventListener('hashchange',()=>{const h=fromHash();if(h&&(h[0]!==cur.s||h[1]!==cur.l))go(h[0],h[1],false)});
+addEventListener('claude:export',e=>{const rows=[];STAGES.forEach((S,s)=>S.lessons.forEach((L,l)=>L.vocab.forEach(v=>rows.push({'Chặng':`${s+1}. ${S.title}`,'Bài':L.title,'Tiếng Thái':v[0],'Phiên âm':v[1],'Nghĩa':v[2]}))));e.detail.setRows('#lesson',rows)});
+hot?.snapshot(()=>({st,cur}));
+window.thaiLoad=d=>{if(d&&d.r){st={r:d.r};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}totals();go(cur.s,cur.l,false)}};
+window.thaiState=()=>st;
+addEventListener('thai:toast',e=>toast(e.detail));
+const start=d=>{if(d&&d.st&&d.st.r&&!Object.keys(st.r).length)st=d.st;const h=fromHash()||(d&&d.cur?[d.cur.s,d.cur.l]:[0,0]);totals();go(h[0],h[1],!!fromHash()||!!(d&&d.cur))};
+hot?.ready?hot.ready(start):start({});
+}
+</script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
