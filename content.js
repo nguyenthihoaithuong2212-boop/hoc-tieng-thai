@@ -315,18 +315,18 @@ var STAGES = [
       {t:'mc', q:'Chọn cách viết đúng của "ai":', o:['<span class="th">ใคร</span>','<span class="th">ไคร</span>'], a:0, e:''},
       {t:'mc', q:'Chọn cách viết đúng của "xa":', o:['<span class="th">ไกล</span>','<span class="th">ใกล</span>'], a:0, e:'Cẩn thận: "gần" là ใกล้ (có trong 20 từ), còn "xa" là ไกล.'}
     ]},
-  { title: 'Ngày 20 · Hai kiểu chữ: vuông và có đầu tròn',
-    intro: 'Chữ Thái có hai nhóm font. Sách vở dùng kiểu có đầu tròn; biển hiệu, quảng cáo, phim, bao bì thì phần lớn dùng kiểu vuông, không có đầu tròn. Trang này lấy kiểu vuông làm chữ chính.',
+  { title: 'Ngày 20 · Hai kiểu chữ: có đầu tròn và hiện đại',
+    intro: 'Chữ Thái có hai nhóm font. Sách vở dùng kiểu có đầu tròn; biển hiệu, quảng cáo, phim, bao bì thì phần lớn dùng kiểu hiện đại, không có đầu tròn. Trang này lấy kiểu có đầu tròn làm chữ chính (chữ to), kiểu hiện đại không đầu tròn làm chữ phụ (chữ nhỏ bên dưới).',
     sec: [
-      ['So sánh', '<div class="fontcmp"><div><small>Kiểu vuông (chữ chính)</small><span class="th">ฉันชอบเรียนภาษาไทย</span></div><div><small>Kiểu có đầu tròn (chữ phụ)</small><span class="looped">ฉันชอบเรียนภาษาไทย</span></div></div>Câu trên nghĩa là "Tôi thích học tiếng Thái": ch\'ẳn ch\'oop^ riaan ph\'aa-xảa thay.'],
-      ['Chữ dễ nhầm ở kiểu vuông', 'Không có đầu tròn, nhiều chữ trông giống chữ Latin: <span class="th">ก</span> giống "n", <span class="th">บ</span> giống "U", <span class="th">ร</span> giống "S", <span class="th">พ</span> giống "W", <span class="th">ล</span> giống "a", <span class="th">ท</span> giống "n" có móc. Hãy nhìn kỹ phần chân và phần đuôi chữ. Bí quyết duy nhất là đọc nhiều: biển hiệu, thực đơn, phụ đề phim.']
+      ['So sánh', '<div class="fontcmp"><div><small>Kiểu có đầu tròn (chữ chính)</small><span class="th">ฉันชอบเรียนภาษาไทย</span></div><div><small>Kiểu hiện đại, không đầu tròn (chữ phụ)</small><span class="mod">ฉันชอบเรียนภาษาไทย</span></div></div>Câu trên nghĩa là "Tôi thích học tiếng Thái": ch\'ẳn ch\'oop^ riaan ph\'aa-xảa thay.'],
+      ['Chữ dễ nhầm ở kiểu hiện đại', 'Không có đầu tròn, nhiều chữ trông giống chữ Latin: <span class="mod">ก</span> giống "n", <span class="mod">บ</span> giống "U", <span class="mod">ร</span> giống "S", <span class="mod">พ</span> giống "W", <span class="mod">ล</span> giống "a", <span class="mod">ท</span> giống "n" có móc. Hãy nhìn kỹ phần chân và phần đuôi chữ. Bí quyết duy nhất là đọc nhiều: biển hiệu, thực đơn, phụ đề phim.']
     ],
     vocab: [['ชอบ','ch\'oop^','thích'],['ภาษา','ph\'aa-xảa','ngôn ngữ'],['ไทย','thay','Thái'],['ป้าย','paai^','biển hiệu'],['ร้าน','ráan','cửa hàng']],
     ex: [
       {t:'match', f:1, p:[['ก','ก'],['บ','บ'],['ร','ร'],['พ','พ'],['ล','ล']]},
       {t:'match', f:1, p:[['ท','ท'],['ถ','ถ'],['ภ','ภ'],['ม','ม'],['ส','ส']]},
-      {t:'mc', q:'Ở kiểu vuông, chữ trông giống "S" là:', o:['<span class="th">ร</span>','<span class="th">ส</span>','<span class="th">ซ</span>','<span class="th">ล</span>'], a:0, e:''},
-      {t:'mc', q:'Kiểu chữ nào phổ biến trên biển hiệu và quảng cáo?', o:['Kiểu vuông, không đầu tròn','Kiểu có đầu tròn','Chữ viết tay','Chữ Latin'], a:0, e:''}
+      {t:'mc', q:'Ở kiểu hiện đại, chữ trông giống "S" là:', o:['<span class="mod">ร</span>','<span class="mod">ส</span>','<span class="mod">ซ</span>','<span class="mod">ล</span>'], a:0, e:''},
+      {t:'mc', q:'Kiểu chữ nào phổ biến trên biển hiệu và quảng cáo?', o:['Kiểu hiện đại, không đầu tròn','Kiểu có đầu tròn','Chữ viết tay','Chữ Latin'], a:0, e:''}
     ]},
   { title: 'Ngày 21 · Tổng ôn và tự kiểm tra',
     intro: 'Bài kiểm tra cuối chặng: trộn mọi quy tắc từ ngày 1 đến ngày 20. Đạt từ 8/10 trở lên là bạn sẵn sàng sang chặng 2.',

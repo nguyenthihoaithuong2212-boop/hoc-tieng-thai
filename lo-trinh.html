@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#a3231c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiếng Thái">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>Lộ trình tự học tiếng Thái</title>
 <meta name="claude:search" content="Lộ trình tự học tiếng Thái từ con số 0 đến trình độ nâng cao, chia làm sáu chặng có danh sách việc cần làm để đánh dấu tiến độ. Trang có bản đồ con đường minh hoạ dẫn tới mái chùa, lịch học mỗi ngày, mẹo riêng cho người Việt và nguồn tài liệu. Có nút dẫn sang trang bài học kèm bài tập. Giống một study plan hay roadmap học ngoại ngữ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+Thai+Looped:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#170d0e);--ink:light-dark(#1d1213,#f6ece6);--mute:light-dark(#6b5a58,#bfaea8);
@@ -15,8 +23,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
-.th{font-family:"Noto Sans Thai","Be Vietnam Pro",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro","Noto Sans Thai Looped",system-ui,sans-serif;overflow-x:clip}
+.th{font-family:"Noto Sans Thai Looped","Be Vietnam Pro",sans-serif}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
@@ -40,7 +48,7 @@ nav.scroll a:hover{background:var(--line)}
 .scroll{overflow-x:auto}
 .stages{display:grid;gap:22px;position:relative}
 .stage{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px}
-.dot{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 30px "Noto Sans Thai",sans-serif;position:relative}
+.dot{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 30px "Noto Sans Thai Looped",sans-serif;position:relative}
 .stage.done .dot{background:var(--gold);color:#3a1d00}
 .body{background:var(--card);border-radius:14px;padding:20px clamp(16px,2.5vw,28px)}
 .when{color:var(--red);font-weight:600;font-size:15px}
@@ -173,7 +181,7 @@ const S=[
   k:[['Luyện theo nhóm','Ôn lại từng nhóm phụ âm với nhiều từ mới, tự suy ra thanh trước rồi mới nghe.'],
      ['Nguyên âm','Viết bao quanh phụ âm: trước, sau, trên, dưới. Ví dụ <span class="th">เ-า</span> = "au" trong <span class="th">เขา</span> khảu.'],
      ['Luật thanh','Học bằng bảng tổng hợp, luyện đến khi nhìn là đọc được, không cần nghĩ.']],
-  d:['Viết tay hết 44 phụ âm, mỗi chữ 10 lần','Thuộc bảng luật thanh, tự suy ra thanh của 50 từ lạ','Đọc cả kiểu chữ vuông lẫn kiểu có đầu tròn','Đọc to được biển hiệu, thực đơn chậm rãi']},
+  d:['Viết tay hết 44 phụ âm, mỗi chữ 10 lần','Thuộc bảng luật thanh, tự suy ra thanh của 50 từ lạ','Đọc cả kiểu chữ có đầu tròn lẫn kiểu hiện đại không đầu tròn','Đọc to được biển hiệu, thực đơn chậm rãi']},
  {n:'๓',t:'Giao tiếp sinh tồn (A1)',w:'Tháng 2–4',g:'Khoảng 500 từ. Tự chào hỏi, mua bán, gọi món, hỏi đường.',
   k:[['Từ đuôi lịch sự','Nam nói <span class="th">ครับ</span> (khrắp), nữ nói <span class="th">ค่ะ</span> (kha^). Thiếu từ đuôi nghe cộc lốc.'],
      ['Xưng hô','<span class="th">ผม</span> (tôi, nam), <span class="th">ฉัน / ดิฉัน</span> (tôi, nữ), <span class="th">คุณ</span> (bạn), <span class="th">พี่ / น้อง</span> (anh chị / em).'],
@@ -245,7 +253,7 @@ document.getElementById('res').innerHTML=RES.map(r=>`<div><b>${r[2]?`<a href="${
 const road=document.getElementById('road'),pins=document.getElementById('pins');
 const L=road.getTotalLength();
 pins.innerHTML=S.map((s,i)=>{const p=road.getPointAtLength(L*(i+.5)/S.length*0.97);
- return `<g id="pin${i}"><circle cx="${p.x}" cy="${p.y}" r="17" fill="#7d1d16" stroke="#fff1dc" stroke-width="3"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle" font-family="Noto Sans Thai,sans-serif" font-weight="700" font-size="19" fill="#fff1dc">${s.n}</text></g>`}).join('');
+ return `<g id="pin${i}"><circle cx="${p.x}" cy="${p.y}" r="17" fill="#7d1d16" stroke="#fff1dc" stroke-width="3"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle" font-family="Noto Sans Thai Looped,sans-serif" font-weight="700" font-size="19" fill="#fff1dc">${s.n}</text></g>`}).join('');
 
 function render(){
  let all=0,done=0;
@@ -269,5 +277,6 @@ hot?.ready?hot.ready(start):start({});
 addEventListener('claude:export',e=>{const rows=[];S.forEach((s,i)=>s.d.forEach((d,j)=>rows.push({'Chặng':`${i+1}. ${s.t}`,'Thời gian':s.w,'Việc cần làm':d.replace(/<[^>]+>/g,''),'Đã xong':st[id(i,j)]?'Có':'Chưa'})));e.detail.setRows('#stages',rows)});
 }
 </script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW",e)));</script>
 </body>
 </html>

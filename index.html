@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#a3231c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiếng Thái">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>Bài học tiếng Thái</title>
-<meta name="claude:search" content="Khóa tự học tiếng Thái cho người Việt gồm 6 chặng và 37 bài học (chặng 1 là 21 ngày đọc viết), từ thanh điệu, bảng chữ cái đến đọc báo. Mỗi bài có giải thích, bảng từ vựng có nút nghe và bài tập tương tác: chọn thanh điệu, trắc nghiệm, sắp xếp câu, nối từ, có chấm điểm. Chữ Thái hiển thị kiểu vuông không đầu tròn, kèm kiểu có đầu tròn cỡ nhỏ. Giống một sách giáo trình ngoại ngữ kèm sách bài tập trực tuyến.">
+<meta name="claude:search" content="Khóa tự học tiếng Thái cho người Việt gồm 6 chặng và 37 bài học (chặng 1 là 21 ngày đọc viết), từ thanh điệu, bảng chữ cái đến đọc báo. Mỗi bài có giải thích, bảng từ vựng có nút nghe và bài tập tương tác: chọn thanh điệu, trắc nghiệm, sắp xếp câu, nối từ, có chấm điểm. Chữ Thái hiển thị kiểu truyền thống có đầu tròn làm chữ chính, kèm kiểu hiện đại không đầu tròn cỡ nhỏ bên dưới. Giống một sách giáo trình ngoại ngữ kèm sách bài tập trực tuyến.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Kanit:wght@400;600&family=Noto+Sans+Thai+Looped:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Kanit:wght@400;600&family=Noto+Sans+Thai+Looped:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--th-main:"Noto Sans Thai Looped";--th-sub:"Kanit";
 --bg:light-dark(#ffffff,#170d0e);--ink:light-dark(#1d1213,#f6ece6);--mute:light-dark(#6b5a58,#bfaea8);
 --red:#a3231c;--red2:light-dark(#a3231c,#5e1410);--gold:#e5a823;--hi:light-dark(#a3231c,#f0b54a);
 --card:light-dark(#fbf3ee,#24171a);--line:light-dark(#ead9d0,#3a2a2c);
@@ -16,8 +24,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro","Kanit",system-ui,sans-serif;overflow-x:clip}
-.th{font-family:"Kanit","Be Vietnam Pro",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",var(--th-main),system-ui,sans-serif;overflow-x:clip}
+.th{font-family:var(--th-main),"Be Vietnam Pro",sans-serif;font-weight:500}
 .band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
@@ -34,7 +42,7 @@ header.band{background:var(--red2);color:#fff6ec;padding-bottom:0}
 .top .all b{display:block;font-size:30px;color:var(--gold);line-height:1}
 #tabs{display:flex;gap:6px;margin-top:24px;overflow-x:auto;scrollbar-width:none}
 #tabs button{flex:none;border:0;background:#ffffff1c;color:#fff6ec;border-radius:12px 12px 0 0;padding:10px 16px 12px;text-align:left;min-height:44px}
-#tabs button b{font:700 22px "Kanit",sans-serif;margin-right:8px;vertical-align:-2px}
+#tabs button b{font:700 22px var(--th-main),sans-serif;margin-right:8px;vertical-align:-2px}
 #tabs button small{display:block;font-size:13px;opacity:.8}
 #tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 #tabs button[aria-selected=true] small{color:var(--mute);opacity:1}
@@ -56,20 +64,20 @@ table{border-collapse:collapse;width:100%;font-size:15.5px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mute);font-size:14px}
 td.th,.big{font-size:1.35em}
-.loop{display:block;font:400 .58em/1.4 "Noto Sans Thai Looped",serif;color:var(--mute);white-space:nowrap}
+.loop{display:block;font:400 .5em/1.5 var(--th-sub),sans-serif;color:var(--mute);white-space:nowrap}
 td.th .loop{font-size:.7em}
 .note{font-size:14.5px;color:var(--mute);margin:0 0 8px;max-width:46em}
-.grid{font:18px/2 "Kanit",sans-serif;background:var(--card);border-radius:10px;padding:10px 14px;margin:8px 0}
+.grid{font:500 20px/2 var(--th-main),sans-serif;background:var(--card);border-radius:10px;padding:10px 14px;margin:8px 0}
 .dlg p{background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 8px}
 .dlg i{color:var(--mute)}
-.read{background:var(--card);border-radius:14px;padding:18px 20px;margin:18px 0;font:21px/1.9 "Kanit",sans-serif}
+.read{background:var(--card);border-radius:14px;padding:18px 20px;margin:18px 0;font:500 23px/1.9 var(--th-main),sans-serif}
 .read .vi{font:16px/1.6 "Be Vietnam Pro",sans-serif;color:var(--mute);border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .btn{border:1px solid var(--line);background:var(--bg);border-radius:30px;padding:9px 16px;min-height:44px;font-size:15px;font-weight:600}
 .btn.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .say{border:0;background:transparent;width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;color:var(--hi);vertical-align:middle}
 .say:hover{background:var(--card)}
 .say svg{width:20px;height:20px}
-.voc td:first-child{font:20px "Kanit",sans-serif;white-space:nowrap}
+.voc td:first-child{font:500 30px/1.3 var(--th-main),sans-serif;white-space:nowrap}
 .voc td:nth-child(2){color:var(--hi);font-style:italic}
 .voc td:last-child{width:44px;padding:0}
 .exhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:3px solid var(--red)}
@@ -80,7 +88,7 @@ ol.ex{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px;counter-re
 ol.ex>li{background:var(--card);border-radius:14px;padding:16px 18px;counter-increment:q}
 .q{margin:0 0 12px}
 .q::before{content:"Câu " counter(q) ". ";font-weight:800;color:var(--hi)}
-.word{font:34px/1.2 "Kanit",sans-serif;display:flex;align-items:center;gap:10px;margin:-4px 0 10px}
+.word{font:500 40px/1.3 var(--th-main),sans-serif;display:flex;align-items:center;gap:10px;margin:-4px 0 10px}
 .word em{font:italic 18px "Be Vietnam Pro",sans-serif;color:var(--mute)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
 .opts button,.chips button,.mt button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;text-align:left}
@@ -92,20 +100,20 @@ ol.ex>li{background:var(--card);border-radius:14px;padding:16px 18px;counter-inc
 .fb b.y{color:var(--ok)}.fb b.n{color:var(--no)}
 .slot{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.slot button,.chips button{font:20px "Kanit",sans-serif;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;min-height:44px}
+.slot button,.chips button{font:500 22px var(--th-main),sans-serif;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;min-height:44px}
 .slot.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
 .slot.no{border-style:solid;border-color:var(--no)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .mt .col{display:grid;gap:8px;align-content:start}
-.mt .l{font:20px "Kanit",sans-serif}
-.mt .r.lp{font:22px "Noto Sans Thai Looped",serif}
+.mt .l{font:500 24px var(--th-main),sans-serif}
+.mt .r.lp{font:22px var(--th-sub),sans-serif}
 .opts button small{display:block;font-size:.78em;color:var(--mute);font-weight:400}
-.looped{font-family:"Noto Sans Thai Looped",serif}
+.mod,.looped{font-family:var(--th-sub),sans-serif}
 .fontcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
 .fontcmp>div{background:var(--card);border-radius:12px;padding:12px 14px}
 .fontcmp small{display:block;color:var(--mute);font-size:13px}
-.fontcmp .th,.fontcmp .looped{font-size:26px;line-height:1.6}
+.fontcmp .th,.fontcmp .looped,.fontcmp .mod{display:block;font-size:26px;line-height:1.6}
 .mt .sel{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi)}
 .mt .bad{background:var(--nobg);border-color:var(--no)}
 .next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 8px}
@@ -119,8 +127,8 @@ body.locked{overflow:hidden}
 #gate{position:fixed;inset:0;z-index:20;background:var(--red,#a3231c);display:grid;place-items:center;padding:20px;overflow:auto}
 #gate[hidden]{display:none}
 #gate .gcard{background:var(--bg,#fffaf3);color:var(--ink,#2a1714);border-radius:20px;padding:30px 26px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 50px #0004}
-#gate .gth{font:600 46px/1.2 "Kanit",sans-serif;color:var(--red,#a3231c)}
-#gate .gth small{display:block;font:400 18px/1.4 "Noto Sans Thai Looped",serif;color:var(--mute,#7a6560)}
+#gate .gth{font:600 46px/1.2 var(--th-main),sans-serif;color:var(--red,#a3231c)}
+#gate .gth small{display:block;font:400 18px/1.4 var(--th-sub),sans-serif;color:var(--mute,#7a6560)}
 #gate h2{margin:10px 0 8px;font-size:24px}
 #gate p{margin:0 0 18px;color:var(--mute,#7a6560)}
 #gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:12px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
@@ -236,7 +244,7 @@ function exHTML(e,i,r){
  }
  if(e.t==='match'){
   const L=e.p.map((p,k)=>[p[0],k]),R=shuf(e.p.map((p,k)=>[p[1],k]));
-  return `<li data-i="${i}" data-t="match"><p class="q">${e.f?'Nối chữ kiểu vuông (trái) với cùng chữ đó ở kiểu có đầu tròn (phải).':'Nối từ tiếng Thái với nghĩa: chạm một ô bên trái rồi một ô bên phải.'}</p><div class="mt"><div class="col">${L.map(([t,k])=>`<button type="button" class="l ${done?'ok':''}" data-k="${k}" ${done?'disabled':''}>${t}</button>`).join('')}</div><div class="col">${(done?e.p.map((p,k)=>[p[1],k]):R).map(([t,k])=>`<button type="button" class="r ${e.f?'lp':''} ${done?'ok':''}" data-k="${k}" ${done?'disabled':''}>${t}</button>`).join('')}</div></div><div class="fb">${done?fb(e,r[i]):''}</div></li>`;
+  return `<li data-i="${i}" data-t="match"><p class="q">${e.f?'Nối chữ kiểu có đầu tròn (trái) với cùng chữ đó ở kiểu hiện đại, không đầu tròn (phải).':'Nối từ tiếng Thái với nghĩa: chạm một ô bên trái rồi một ô bên phải.'}</p><div class="mt"><div class="col">${L.map(([t,k])=>`<button type="button" class="l ${done?'ok':''}" data-k="${k}" ${done?'disabled':''}>${t}</button>`).join('')}</div><div class="col">${(done?e.p.map((p,k)=>[p[1],k]):R).map(([t,k])=>`<button type="button" class="r ${e.f?'lp':''} ${done?'ok':''}" data-k="${k}" ${done?'disabled':''}>${t}</button>`).join('')}</div></div><div class="fb">${done?fb(e,r[i]):''}</div></li>`;
  }
 }
 function fb(e,good){
@@ -256,7 +264,7 @@ function renderLesson(){
   ${L.reading?`<div class="read"><div>${L.reading.th} ${sayBtn(L.reading.th)}</div><div class="vi" id="vi" hidden>${L.reading.vi}</div><button class="btn" type="button" id="tvi" style="margin-top:10px">Hiện bản dịch</button></div>`:''}
   <div class="txt">${L.sec.map(([h,b])=>`<h3>${h}</h3><div>${b.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>')}</div>`).join('')}</div>
   <h3>Từ vựng</h3>
-  <p class="note">Chữ lớn là kiểu vuông, không có đầu tròn, hay gặp trên biển hiệu, bao bì và màn hình. Chữ nhỏ bên dưới là kiểu có đầu tròn như trong sách giáo khoa. Hãy tập đọc được cả hai.</p>
+  <p class="note">Chữ lớn là kiểu truyền thống có đầu tròn, như trong sách giáo khoa. Chữ nhỏ bên dưới là kiểu hiện đại không đầu tròn, hay gặp trên biển hiệu, bao bì và màn hình. Hãy tập đọc được cả hai.</p>
   <div class="tw"><table class="voc"><thead><tr><th>Tiếng Thái</th><th>Phiên âm</th><th>Nghĩa</th><th></th></tr></thead><tbody>${L.vocab.map(v=>`<tr><td>${v[0]}<span class="loop">${v[0]}</span></td><td>${v[1]}</td><td>${v[2]}</td><td>${sayBtn(v[0])}</td></tr>`).join('')}</tbody></table></div>
   <div class="exhead"><h3>Luyện tập</h3><span class="score" id="score"></span></div>
   <ol class="ex" id="ex">${L.ex.map((e,i)=>exHTML(e,i,r)).join('')}</ol>
@@ -321,5 +329,6 @@ hot?.ready?hot.ready(start):start({});
 }
 </script>
 <script type="module" src="auth.js"></script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW",e)));</script>
 </body>
 </html>
