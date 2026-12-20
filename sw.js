@@ -2,7 +2,7 @@
 // và mở lại được bài học khi mạng chập chờn.
 // Trang và mã luôn lấy bản mới từ mạng trước, chỉ dùng bản lưu khi mất mạng.
 // Font chữ thì dùng bản đã lưu cho nhanh. Đăng nhập và Firestore không đi qua đây.
-const CACHE = 'hoc-tieng-thai-v1';
+const CACHE = 'hoc-tieng-thai-v2';
 const SHELL = [
   './',
   './index.html',
