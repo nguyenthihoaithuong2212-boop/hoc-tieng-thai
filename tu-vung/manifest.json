@@ -1,0 +1,16 @@
+{
+ "name": "Thẻ từ vựng tiếng Thái",
+ "short_name": "Từ vựng Thái",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0d7489",
+ "theme_color": "#0d7489",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

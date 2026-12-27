@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thẻ từ vựng tiếng Thái</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d7489"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Từ vựng Thái">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+Thai+Looped:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#0d7489,#093f4b);--deep:light-dark(#0a5a6b,#062c35);--card:light-dark(#fff,#12262b);--ink:light-dark(#10292f,#e9f4f6);--soft:light-dark(#4b6268,#a5bcc2);--blue:light-dark(#0d389e,#a9c4ff);--pink:#f6b9b6;--bg:light-dark(#fff,#0c1a1e);--line:light-dark(#d3dfe2,#29424a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:10px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.th{font-family:"Noto Sans Thai Looped","Thonburi",sans-serif;font-weight:500;line-height:1.5}
+.band{padding:20px max(16px,calc(50vw - 430px))}
+#study{background:var(--field);color:#fff;padding-bottom:28px}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.1;margin:0 0 14px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#lessons{flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 10px;margin:0 -3px;scrollbar-width:none}
+#lessons button{flex:1 0 auto;padding:0 14px;background:var(--deep);color:#fff;font-weight:600}
+#groups button{padding:0 14px;background:none;color:#fff;box-shadow:inset 0 0 0 1px #ffffff70}
+#lessons [aria-pressed=true],#groups [aria-pressed=true]{background:#fff;color:#0a4b59;box-shadow:none}
+#name{margin:12px 0 10px;font-weight:500}
+#bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--deep);margin:16px 0 6px}
+#bar i{display:block}#bar i:first-child{background:#fff}#bar i:last-child{background:var(--pink)}
+#stat{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:0 0 14px}
+#card{display:block;width:100%;height:clamp(250px,42vh,360px);padding:0;background:none;perspective:1400px;border-radius:18px}
+#in{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .35s}
+#in.on{transform:rotateY(180deg)}#in.cut{transition:none}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border-radius:18px;background:var(--card);color:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;overflow:hidden}
+.back{transform:rotateY(180deg)}
+.big{font-size:clamp(38px,10vw,64px)}.big.long{font-size:clamp(28px,7vw,44px)}
+.mid{font-size:clamp(28px,6vw,38px)}.vi{font-size:clamp(22px,5vw,30px);font-weight:600;line-height:1.3}.big.vi{font-size:clamp(28px,7vw,42px)}
+.rd{color:var(--blue);font-size:clamp(18px,4.4vw,24px);font-weight:500}
+.hint{position:absolute;bottom:14px;font-size:14px;color:var(--soft)}
+#act{display:flex;gap:10px;margin-top:14px}#act button{flex:1;min-height:54px;font-weight:600;font-size:17px;background:#fff;color:#0a4b59}
+#act .no{background:var(--pink);color:#4b1512}
+#tools{margin-top:12px;justify-content:space-between}#tools button{background:none;color:#fff;padding:0 10px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+#tools button:disabled{opacity:.45;cursor:default}
+#done{background:var(--card);color:var(--ink);border-radius:18px;padding:40px 24px;text-align:center}
+#done h2{margin:0 0 8px;font-size:28px;line-height:1.2}#done p{margin:0 0 20px;color:var(--soft)}
+#done .row{justify-content:center}#done button{background:#0d7489;color:#fff;padding:0 20px;font-weight:600}
+[hidden]{display:none!important}
+.opts label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.opts input{width:20px;height:20px;accent-color:#0d7489}
+.opts{display:flex;flex-wrap:wrap;gap:0 28px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+h2{font-size:22px;margin:0 0 12px}
+#q{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--soft);border-radius:10px;background:var(--bg)}
+#list{list-style:none;margin:10px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 92px;gap:2px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#list .th{font-size:21px}#list .r{color:var(--blue);font-size:15px}#list .m{grid-row:span 2}#list .s{grid-row:1/3;grid-column:3;font-size:13px;color:var(--soft);text-align:right}
+#note{font-size:14px;color:var(--soft)}
+#top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}#top h1{margin:0}
+#views{display:flex;background:var(--deep);border-radius:12px;padding:3px}#views button{padding:0 16px;background:none;color:#fff;font-weight:600}#views [aria-pressed=true]{background:var(--pink);color:#4b1512}
+#ask{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin:0 0 12px}#ask .th{font-size:32px;line-height:1.3}#ask .rd{color:#fff}#ask .vi{font-size:22px}
+#ask button{margin-left:auto}
+.solid{background:#fff!important;color:#0a4b59!important;text-decoration:none!important;font-weight:600;padding:0 18px!important}
+#pad{display:block;width:100%;aspect-ratio:2/1;background:#fff;border-radius:18px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#write .opts{border:0;margin:0;padding:0}#wmode{margin-bottom:12px}#wmode button{padding:0 14px;background:none;color:#fff;box-shadow:inset 0 0 0 1px #ffffff70}#wmode [aria-pressed=true]{background:#fff;color:#0a4b59}
+#wt{margin-top:10px;justify-content:space-between}#wt button{background:none;color:#fff;padding:0 8px;text-decoration:underline;text-underline-offset:4px;font-size:15px}#wt button:disabled{opacity:.45}
+#wa{display:flex;gap:10px;margin-top:12px}#wa button{flex:1;min-height:54px;font-weight:600;font-size:17px;background:#fff;color:#0a4b59}#wa .no{background:var(--pink);color:#4b1512}#wa .side{flex:0 0 auto;padding:0 18px;background:var(--deep);color:#fff}#wa button:disabled{opacity:.5}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin:0 0 24px}.nums b{display:block;font-size:44px;line-height:1.1}
+#days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;height:170px;align-items:end}#days div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}#days i{display:block;background:#fff;border-radius:4px 4px 0 0}#days i+i{background:var(--pink);border-radius:0}
+.key{display:flex;gap:18px;font-size:14px;margin:12px 0 0}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:#fff;margin-right:6px}.key span+span i{background:var(--pink)}
+#log{list-style:none;margin:0;padding:0}#log li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}#log b{font-weight:600}
+.bk button,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#0d7489;color:#fff;font-weight:600;cursor:pointer}.btn input{position:absolute;opacity:0;width:1px;height:1px}.btn:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+#list .say{justify-self:start;background:none;padding:0;text-align:left}
+#list .say:hover{text-decoration:underline}
+@media(max-width:480px){#wt button{font-size:14px;padding:0 4px}#wa .side{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){#in{transition:none}}
+</style></head><body>
+<main>
+<section id="study" class="band">
+<div id="top"><h1>Thẻ từ vựng tiếng Thái</h1><div id="views" role="group" aria-label="Chọn phần học"><button data-v="card">Thẻ</button><button data-v="write">Tập viết</button><button data-v="hist">Lịch sử</button></div></div>
+<div id="pick">
+<div id="lessons" class="row" role="group" aria-label="Chọn bài"></div>
+<p id="name"></p>
+<div id="groups" class="row" role="group" aria-label="Chọn phần"></div>
+<div id="bar" aria-hidden="true"><i></i><i></i></div>
+<p id="stat"><span id="cnt"></span><span id="left"></span></p>
+</div>
+<div id="play">
+<button id="card" aria-label="Lật thẻ"><span id="in"><span class="face front"></span><span class="face back"></span></span></button>
+<p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<div id="act"></div>
+<div id="tools" class="row"><button id="undo">Quay lại thẻ trước</button><button id="say">Nghe đọc</button><button id="mix">Trộn thẻ</button></div>
+</div>
+<div id="write" hidden>
+<div id="wmode" class="row" role="group" aria-label="Cách viết"><button data-m="0">Viết theo mẫu</button><button data-m="1">Viết từ trí nhớ</button></div>
+<div id="ask"><span id="wth" class="th" lang="th"></span><span id="wrd" class="rd"></span><span id="wvi" class="vi"></span><button id="wsay" class="solid">Nghe đọc</button></div>
+<canvas id="pad" aria-label="Khung viết chữ Thái"></canvas>
+<div id="wt" class="row"><button id="wundo">Xóa nét cuối</button><button id="wclear">Xóa hết</button><button id="wlast">Xem lần viết trước</button></div>
+<div id="wa"></div>
+</div>
+<div id="hist" hidden><div class="nums"></div><div id="days" role="img"></div><p class="key"><span><i></i>Lật thẻ</span><span><i></i>Tập viết</span></p></div>
+<div id="done" hidden><h2></h2><p></p><div class="row"></div></div>
+</section>
+<section class="band" id="hlow" hidden><h2>Nhật ký học</h2><ul id="log"></ul><p id="note2"></p>
+<h2>Sao lưu</h2><p>Tiến độ nằm trên thiết bị này. Tải file sao lưu nếu bạn muốn giữ thêm một bản hoặc chuyển sang máy khác.</p>
+<div class="row bk"><button id="out">Tải file sao lưu</button><label class="btn">Khôi phục từ file<input type="file" id="inp" accept=".json,application/json"></label></div><p id="bmsg" role="status"></p></section>
+<section class="band" id="low">
+<div class="opts">
+<label><input type="checkbox" id="rev">Hỏi nghĩa tiếng Việt trước</label>
+<label><input type="checkbox" id="showr">Hiện cách đọc ở mặt trước</label>
+<label><input type="checkbox" id="auto">Tự đọc khi lật thẻ</label>
+</div>
+<h2>Danh sách từ</h2>
+<input id="q" type="search" placeholder="Tìm chữ Thái, cách đọc hoặc nghĩa" aria-label="Tìm từ" autocomplete="off">
+<ul id="list"></ul>
+<p id="note"></p>
+</section>
+</main>
+<script>
+{
+// n: bài, t: tên bài, g: các phần; w: [chữ Thái, cách đọc, nghĩa, mã thẻ]
+const DECK=[
+{n:1,t:"Bạn tên là gì?",g:[
+{name:"Từ vựng",w:[
+["ผม","ph’ổm","tôi (dành cho nam)","1a1"],
+["ดิฉัน / ฉัน","đị ch’ẳn / ch’ẳn","tôi (dành cho nữ)","1a2"],
+["คุณ","khun","bạn","1a3"],
+["ชื่อ","ch’ưư^","tên","1a4"],
+["อะไร","ạ ray","gì","1a5"],
+["ยินดี","yin đii","hân hạnh","1a6"],
+["รู้จัก","rúu chặk","biết","1a7"],
+["เป็น","pên","là","1a8"],
+["คน","khôn","người","1a9"],
+["ชาติ","ch’aat^","nước, dân tộc","1a10"],
+["ไหน","nảy","nào","1a11"],
+["เก่ง","kềng","giỏi","1a12"],
+["จัง / มาก","chăng / maak^","quá","1a13"],
+["เหมือน","mửan","giống","1a14"],
+["นิดหน่อย","nít nòoi","một chút","1a15"],
+["สบายดี","xạ-baai đii","khỏe","1a16"],
+["ไม่ค่อยสบาย","may^ khooi^ xạ-baai","không khỏe lắm","1a17"]]},
+{name:"Mở rộng",w:[
+["แนะนำ","né năm","giới thiệu","1b1"],
+["ตัวเอง","tuaa êêng","bản thân","1b2"],
+["รู้จัก","rúu chặk","biết đến","1a7"],
+["นามสกุล","naam xạ-kun","họ (family name)","1b4"],
+["ภาษา","ph’aa xảa","ngôn ngữ, tiếng","1b5"],
+["เมือง","mưang","thành phố, đất nước (informal)","1b6"],
+["ไม่เป็นไร","may^ pên ray","không sao, không có gì","1b7"],
+["ขอตัวก่อน","khỏo tuaa kòon","xin phép (đi trước)","1b8"],
+["พบกันใหม่","ph’ốp kăn mày","hẹn gặp lại","1b9"],
+["โอกาสหน้า","ôô kạat naa^","lần sau, dịp sau","1b10"],
+["หนู","nủu","em/cháu/con (đại từ nhân xưng)","1b11"],
+["เขา","khảu","anh ấy, cô ấy","1b12"],
+["เรา","rau","chúng ta, chúng tôi","1b13"],
+["เธอ","thơơ","cô ấy","1b14"],
+["เพื่อน","ph’ưan^","bạn","1b15"]]}]},
+{n:2,t:"Bạn học ở đâu?",g:[
+{name:"Từ vựng",w:[
+["ห้องเรียน","hoong^ rian","phòng học","2a1"],
+["โรงเรียน","rôông rian","trường học","2a2"],
+["มหาวิทยาลัย","má-hảa wít thá-yaa lay","trường đại học","2a3"],
+["ครู/อาจารย์","khruu/aa chaan","thầy, cô giáo","2a4"],
+["นักเรียน","nắk rian","học sinh","2a5"],
+["นักศึกษา","nắk xựk xảa","sinh viên","2a6"],
+["เรียน","rian","học","2a7"],
+["สอน","xỏon","dạy","2a8"],
+["วิชา","wí ch’aa","môn","2a9"],
+["วิชาเอก","wí ch’aa ệêk","môn chính","2a10"],
+["วิชาโท","wí ch’aa thôô","môn phụ","2a11"],
+["ยาก","yaak^","khó","2a12"],
+["ง่าย","ngaai^","dễ","2a13"],
+["เข้าใจ","khau^ chay","hiểu","2a14"],
+["(การ) ฟัง","(kaan) făng","(việc) nghe","2a15"],
+["(การ) พูด","(kaan) ph’uut^","(việc) nói","2a16"],
+["(การ) อ่าน","(kaan) àan","(việc) đọc","2a17"],
+["(การ) เขียน","(kaan) khỉan","(việc) viết","2a18"],
+["ชั้นปี (ที่)","ch’ắn pii (thii^)","năm (thứ)","2a19"],
+["ภาษาต่างประเทศ","ph’aa xảa tàang prạ thêêt^","ngoại ngữ","2a20"]]},
+{name:"Mở rộng",w:[
+["หัวหน้าชั้น","hủaa naa^ ch’ắn","lớp trưởng","2b1"],
+["ขาดเรียน","khạat rian","nghỉ học","2b2"],
+["ขยัน","khạ-yẳn","chăm chỉ","2b3"],
+["ขี้เกียจ","khii^ kịat","lười biếng","2b4"],
+["ตั้งใจ","tăng^ chay","quyết tâm","2b5"],
+["เข้าใจ","khau^ chay","hiểu","2a14"],
+["พยายาม","ph’á-yaa yaam","cố gắng","2b7"],
+["สงสัย","xổng xảy","nghi ngờ, thắc mắc","2b8"],
+["ยกมือ","yốk mưư","giơ tay","2b9"],
+["ยืนขึ้น","yưưn khưn^","đứng lên","2b10"],
+["นั่งลง","năng^ lông","ngồi xuống","2b11"],
+["ทบทวน","thốp thuan","ôn tập","2b12"],
+["สอบ","xọop","kiểm tra, thi","2b13"],
+["คะแนน","khá neen","điểm","2b14"],
+["สอบผ่าน/ตก","xọop ph’àan/tộk","thi đỗ/trượt","2b15"],
+["ผลการเรียน","ph’ổn kaan rian","kết quả học tập","2b16"],
+["เกรด","krệêt","điểm (grade)","2b17"],
+["หนังสือ","nẳng xửư","sách","2b18"],
+["สมุด","xạ-mụt","vở","2b19"],
+["ปากกา","pạak kaa","bút bi/bút mực","2b20"],
+["ดินสอ","đin xỏo","bút chì","2b21"],
+["ยางลบ","yaang lốp","tẩy","2b22"],
+["ไม้บรรทัด","máai băn thắt","thước kẻ","2b23"],
+["กระดาษ","krạ đạat","giấy","2b24"],
+["เอกสาร","ệêk xảan","tài liệu","2b25"]]}]},
+{n:3,t:"Bạn nói được mấy thứ tiếng?",g:[
+{name:"Từ vựng",w:[
+["กี่","kìi","Mấy?","3a1"],
+["เท่าไร","thau^ ray","Bao nhiêu?","3a2"],
+["หรือเปล่า","rửư plàau","Hay không?","3a3"],
+["เดือน","đưan","Tháng","3a4"],
+["ปี","pii","Năm/tuổi (dùng với người trên 10 tuổi)","3a5"],
+["ขวบ","khụap","Tuổi (dùng với trẻ em dưới 10 tuổi)","3a6"],
+["อายุ","aa yú","Tuổi","3a7"],
+["เกิด","kợơt","Sinh","3a8"],
+["เบอร์โทรศัพท์","bơơ thôô rá xặp","Số điện thoại","3a9"]]},
+{name:"Số đếm",w:[
+["หนึ่ง","nừng","1","3b1"],
+["สอง","xỏong","2","3b2"],
+["สาม","xảam","3","3b3"],
+["สี่","xìi","4","3b4"],
+["ห้า","haa^","5","3b5"],
+["หก","hộk","6","3b6"],
+["เจ็ด","chệt","7","3b7"],
+["แปด","pẹet","8","3b8"],
+["เก้า","kaaw^","9","3b9"],
+["สิบ","xịp","10","3b10"],
+["สิบเอ็ด","xịp ệt","11","3b11"],
+["สิบสอง","xịp xỏong","12","3b12"],
+["ยี่สิบ","yii^ xịp","20","3b13"],
+["ยี่สิบเอ็ด","yii^ xịp ệt","21","3b14"],
+["ยี่สิบสอง","yii^ xịp xỏong","22","3b15"],
+["สามสิบ","xảam xịp","30","3b16"],
+["หนึ่งร้อย","nừng róoi","100","3b17"],
+["หนึ่งร้อยเอ็ด","nừng róoi ệt","101","3b18"],
+["หนึ่งร้อยสอง","nừng róoi xỏong","102","3b19"],
+["สองร้อย","xỏong róoi","200","3b20"],
+["หนึ่งพัน","nừng ph’ăn","1.000","3b21"],
+["หนึ่งหมื่น","nừng mừưn","10.000","3b22"],
+["หนึ่งแสน","nừng xẻen","100.000","3b23"],
+["หนึ่งล้าน","nừng láan","1.000.000","3b24"],
+["ร้อยละสิบ","róoi lá xịp","10%","3b25"],
+["สิบสองจุดห้า","xịp xỏong chụt haa^","12,5","3b26"],
+["เศษสองส่วนสาม","xệêt xỏong xùan xảam","2/3","3b27"]]},
+{name:"Mở rộng",w:[
+["การนับ","kaan nắp","việc đếm","3c1"],
+["จำนวน","chăm nuan","số lượng","3c2"],
+["ลำดับที่","lăm đặp thii^","thứ tự","3c3"],
+["มาก","maak^","nhiều","3c4"],
+["น้อย","nóoi","ít","3c5"],
+["เท่ากับ","thau^ kặp","bằng với","3c6"],
+["เท่ากัน","thau^ kăn","bằng nhau","3c7"],
+["ส่วนมาก","xùan maak^","đa số","3c8"],
+["ส่วนน้อย","xùan nóoi","thiểu số","3c9"],
+["เหลือ","lửaa","còn","3c10"],
+["หมด","một","hết","3c11"],
+["ทั้งหมด","thắng một","tất cả","3c12"],
+["ทั้งสอง","thắng xỏong","cả hai","3c13"],
+["เกิน","kơơn","quá","3c14"],
+["ขาด","khạat","thiếu","3c15"],
+["เต็ม","têm","đầy","3c16"],
+["ครบ","khrốp","đủ","3c17"],
+["ร้อยละ/เปอร์เซ็นต์","róoi lá/pơơ xên","phần trăm","3c18"],
+["ที่ (ที่หนึ่ง/ที่สอง)","thii^ (thii^ nừng/thii^ xỏong)","thứ (thứ nhất/thứ hai…)","3c19"],
+["ต่อไป","tòo pay","tiếp theo","3c20"],
+["เพิ่ม","ph’ơơm^","thêm","3c21"],
+["ลด","lốt","bớt","3c22"],
+["(สอง/สาม) เท่า","(xỏong/xảam) thau^","(hai/ba) lần","3c23"],
+["นับไม่ถ้วน","nắp may^ thuan^","đếm không xuể","3c24"],
+["ประมาณ","prạ maan","khoảng","3c25"]]}]},
+{n:4,t:"Bây giờ là mấy giờ?",g:[
+{name:"Từ vựng",w:[
+["เวลา","wêê laa","thời gian","4a1"],
+["นาฬิกา","naa lí kaa","đồng hồ/giờ","4a2"],
+["โมง","môông","giờ","4a3"],
+["ชั่วโมง","ch’uaa^ môông","tiếng (đồng hồ)","4a4"],
+["นาที","naa thii","phút","4a5"],
+["วินาที","wí naa thii","giây","4a6"],
+["กลางวัน","klaang wăn","ban ngày","4a7"],
+["กลางคืน","klaang khưưn","ban đêm","4a8"],
+["ตอน","toon","buổi","4a9"],
+["เช้า","ch’áaw","sáng","4a10"],
+["เที่ยง","thiang^","trưa","4a11"],
+["บ่าย","bàai","chiều","4a12"],
+["เย็น","yên","chiều tối","4a13"],
+["อีก","ịik","nữa","4a14"],
+["กินข้าว","kin khaaw^","ăn cơm","4a15"],
+["ด้วยกัน","đuai^ kăn","cùng nhau","4a16"],
+["ต้อง","toong^","phải","4a17"],
+["ทำ","thăm","làm","4a18"],
+["การบ้าน","kaan baan^","bài tập về nhà","4a19"],
+["เสร็จ","xệt","xong","4a20"]]},
+{name:"Cách nói giờ",w:[
+["ตีหนึ่ง","tii nừng","1:00","4b1"],
+["ตีสอง","tii xỏong","2:00","4b2"],
+["ตีห้า","tii haa^","5:00","4b3"],
+["หกโมง (เช้า)","hộk môông (ch’áaw)","6:00","4b4"],
+["เจ็ดโมง (เช้า)","chệt môông (ch’áaw)","7:00","4b5"],
+["สิบเอ็ดโมง","xịp ệt môông","11:00","4b6"],
+["เที่ยง/เที่ยงตรง","thiang^/thiang^ trông","12:00","4b7"],
+["บ่ายโมง","bàai môông","13:00","4b8"],
+["บ่ายสอง (โมง)","bàai xỏong (môông)","14:00","4b9"],
+["บ่ายสาม (โมง)","bàai xảam (môông)","15:00","4b10"],
+["สี่โมงเย็น","xìi môông yên","16:00","4b11"],
+["หกโมงเย็น","hộk môông yên","18:00","4b12"],
+["หนึ่งทุ่ม","nừng thum^","19:00","4b13"],
+["สองทุ่ม","xỏong thum^","20:00","4b14"],
+["ห้าทุ่ม","haa^ thum^","23:00","4b15"],
+["หกทุ่ม/เที่ยงคืน","hộk thum^/thiang^ khưưn","24:00","4b16"],
+["เจ็ดโมงครึ่ง","chệt môông khrưng^","7:30","4b17"],
+["บ่ายโมงสิบห้า","bàai môông xịp haa^","13:15","4b18"],
+["สี่โมงสี่สิบ","xìi môông xìi xịp","16:40","4b19"]]},
+{name:"Mở rộng",w:[
+["เพิ่ง","ph’ơng^","vừa mới","4c1"],
+["เดี๋ยวนี้","đỉaw níi","bây giờ","4c2"],
+["ขณะนี้","khạ-nạ níi","lúc này","4c3"],
+["สักครู่","xặk khruu^","một lát","4c4"],
+["รอ","roo","chờ","4c5"],
+["รอสักครู่","roo xặk khruu^","chờ một lát","4c6"],
+["ก่อน","kòon","trước","4c7"],
+["หลัง","lẳng","sau","4c8"],
+["ตั้งแต่","tăng^ tèe","từ","4c9"],
+["ถึง (เวลา)","thửng (wêê laa)","đến (thời gian)","4c10"],
+["ช้า","ch’áa","chậm","4c11"],
+["เร็ว","rêw","nhanh","4c12"],
+["ไว","way","nhanh","4c13"],
+["รีบ","riip^","vội","4c14"],
+["ด่วน","đùan","gấp","4c15"],
+["ทันที","thăn thii","ngay lập tức","4c16"],
+["มาช้า","maa ch’áa","đến chậm","4c17"],
+["มาสาย","maa xảai","đến muộn","4c18"],
+["เริ่ม","rơơm^","bắt đầu","4c19"],
+["เลิก","lơơk^","tan (học/làm)","4c20"],
+["เช้ามืด","ch’áaw mưưt^","sáng sớm","4c21"],
+["ค่ำ","khăm^","chiều tối","4c22"],
+["ดึก","đựk","khuya","4c23"],
+["ทุกครั้ง","thúk khrắng","mọi lần","4c24"],
+["บางครั้ง","baang khrắng","vài lần","4c25"],
+["นาน ๆ ครั้ง","naan naan khrắng","lâu lâu 1 lần","4c26"],
+["บ่อย","bòoi","thường xuyên","4c27"],
+["เสมอ","xạ-mởơ","thường xuyên","4c28"],
+["ตลอดไป","tạ-lọot pay","mãi mãi","4c29"],
+["ตลอดเวลา","tạ-lọot wêê laa","suốt","4c30"],
+["มักจะ","mắk chạ","thường","4c31"],
+["ตรงเวลา","trông wêê laa","đúng giờ","4c32"],
+["ทัน/ทันเวลา","thăn/thăn wêê laa","kịp/kịp giờ","4c33"],
+["เสียเวลา","xỉaa wêê laa","mất thời gian","4c34"],
+["ได้เวลา","đaai^ wêê laa","tới lúc","4c35"],
+["ถึงเวลา","thửng wêê laa","tới lúc","4c36"],
+["หมดเวลา","một wêê laa","hết thời gian","4c37"],
+["ไม่มีเวลา","may^ mii wêê laa","không có thời gian","4c38"],
+["เกินเวลา","kơơn wêê laa","quá giờ","4c39"],
+["ใช้เวลา","ch’áy wêê laa","sử dụng thời gian","4c40"],
+["นอกเวลา","nook^ wêê laa","ngoài giờ","4c41"],
+["นัด","nắt","hẹn","4c42"],
+["ผิดนัด","ph’ịt nắt","sai hẹn","4c43"],
+["ผิดเวลา","ph’ịt wêê laa","sai giờ","4c44"],
+["ฆ่าเวลา","khaa^ wêê laa","giết thời gian","4c45"]]}]},
+{n:5,t:"Hôm nay là thứ mấy?",g:[
+{name:"Từ vựng",w:[
+["วัน","wăn","ngày","5a1"],
+["วันนี้","wăn níi","hôm nay","5a2"],
+["เมื่อวาน","mưaa^ waan","hôm qua","5a3"],
+["พรุ่งนี้","ph’rung^ níi","ngày mai","5a4"],
+["สัปดาห์/อาทิตย์","xặp đaa/aa thít","tuần","5a5"],
+["เดือน","đưan","tháng","3a4"],
+["ปี","pii","năm","3a5"],
+["พุทธศักราช (พ.ศ.)","ph’út thá-xặk kạ-rạat (ph’oo xỏo)","năm Phật lịch","5a8"],
+["คริสตศักราช (ค.ศ.)","khrít tạ-xặk kạ-rạat (khoo xỏo)","năm dương lịch","5a9"],
+["ตรงกับ","trông kặp","trùng với","5a10"],
+["(เดือน/ปี) ก่อน","(đưan/pii) kòon","(tháng/năm) ngoái","5a11"],
+["(เดือน/ปี) หน้า","(đưan/pii) naa^","(tháng/năm) tới","5a12"],
+["ไปเที่ยว","pay thiaw^","đi chơi","5a13"],
+["นาน","naan","lâu","5a14"],
+["ช่วงนั้น","ch’uang^ nắn","lúc đó","5a15"],
+["วันหยุด","wăn yụt","ngày nghỉ","5a16"],
+["สุดสัปดาห์","xụt xặp đaa","cuối tuần","5a17"],
+["ต้น (เดือน/ปี)","tôn^ (đưan/pii)","đầu (tháng/năm)","5a18"],
+["กลาง (เดือน/ปี)","klaang (đưan/pii)","giữa (tháng/năm)","5a19"],
+["ปลาย (เดือน/ปี)","plaai (đưan/pii)","cuối (tháng/năm)","5a20"]]},
+{name:"Thứ và tháng",w:[
+["วันจันทร์","wăn chăn","Thứ hai","5b1"],
+["วันอังคาร","wăn ăng khaan","Thứ ba","5b2"],
+["วันพุธ","wăn ph’út","Thứ tư","5b3"],
+["วันพฤหัสบดี","wăn ph’rứ hặt xạ-boo đii","Thứ năm","5b4"],
+["วันศุกร์","wăn xụk","Thứ sáu","5b5"],
+["วันเสาร์","wăn xảu","Thứ bảy","5b6"],
+["วันอาทิตย์","wăn aa thít","Chủ nhật","5b7"],
+["มกราคม","mốk kạ-raa khôm","Tháng 1","5b8"],
+["กุมภาพันธ์","kum ph’aa ph’ăn","Tháng 2","5b9"],
+["มีนาคม","mii naa khôm","Tháng 3","5b10"],
+["เมษายน","mêê xảa yôn","Tháng 4","5b11"],
+["พฤษภาคม","ph’rứt xạ ph’aa khôm","Tháng 5","5b12"],
+["มิถุนายน","mí thụ naa yôn","Tháng 6","5b13"],
+["กรกฎาคม","kạ-rá-kạ-đaa khôm","Tháng 7","5b14"],
+["สิงหาคม","xỉng hảa khôm","Tháng 8","5b15"],
+["กันยายน","kăn yaa yôn","Tháng 9","5b16"],
+["ตุลาคม","tụ laa khôm","Tháng 10","5b17"],
+["พฤศจิกายน","ph’rứt xạ-chị kaa yôn","Tháng 11","5b18"],
+["ธันวาคม","thăn waa khôm","Tháng 12","5b19"]]},
+{name:"Mở rộng",w:[
+["ฤดู","rứ đuu","mùa","5c1"],
+["ภาคเรียน","ph’aak^ rian","học kỳ","5c2"],
+["เทอม","thơơm","học kỳ (term)","5c3"],
+["เมื่อวานซืน","mưaa^ waan xưưn","hôm kia","5c4"],
+["มะรืนนี้","má rưưn níi","ngày kia","5c5"],
+["เมื่อก่อน","mưaa^ kòon","trước đây","5c6"],
+["หลังจาก","lẳng chạak","sau khi","5c7"],
+["ปัจจุบัน","pặt chụ băn","hiện tại","5c8"],
+["อดีต","ạ-địit","quá khứ","5c9"],
+["อนาคต","ạ-naa khốt","tương lai","5c10"],
+["ยุค","yúk","thời kỳ","5c11"],
+["สมัย","xạ-mảy","thời","5c12"],
+["สมัยก่อน","xạ-mảy kòon","thời trước","5c13"],
+["สมัยใหม่","xạ-mảy mày","thời hiện đại","5c14"],
+["ทันสมัย","thăn xạ-mảy","hiện đại","5c15"],
+["เปลี่ยน","plìan","thay đổi","5c16"],
+["เหมือนเดิม","mửan đơơm","như xưa/như cũ","5c17"],
+["สัก","xặk","khoảng","5c18"],
+["เร็ว ๆ นี้","rêw rêw níi","sắp tới","5c19"],
+["วันสำคัญ","wăn xẳm khăn","ngày lễ quan trọng","5c20"],
+["วันหยุดราชการ","wăn yụt raat^ ch’á-kaan","ngày nghỉ lễ","5c21"],
+["วันทำงาน","wăn thăm ngaan","ngày làm việc","5c22"],
+["วันธรรมดา","wăn thăm má-đaa","ngày bình thường","5c23"],
+["วันสุดสัปดาห์","wăn xụt xặp đaa","ngày cuối tuần","5c24"],
+["วันเสาร์อาทิตย์","wăn xảu aa thít","ngày cuối tuần","5c25"]]}]},
+{n:6,t:"Bạn ăn cơm chưa?",g:[
+{name:"Từ vựng",w:[
+["ตื่นนอน","từưn noon","ngủ dậy","6a1"],
+["เข้าห้องน้ำ","khau^ hoong^ náam","đi vệ sinh","6a2"],
+["แปรงฟัน","preeng făn","đánh răng","6a3"],
+["ล้างหน้า","láang naa^","rửa mặt","6a4"],
+["อาบน้ำ","ạap náam","tắm","6a5"],
+["สระผม","xạ ph’ổm","gội đầu","6a6"],
+["แต่งตัว","tèeng tuaa","mặc quần áo","6a7"],
+["ไปทำงาน","pay thăm ngaan","đi làm","6a8"],
+["กลับบ้าน","klặp baan^","về nhà","6a9"],
+["พักผ่อน","ph’ắk ph’òon","nghỉ ngơi","6a10"],
+["ฟังเพลง","făng ph’lêêng","nghe nhạc","6a11"],
+["ดูหนัง/ละคร","đuu nẳng/lá khoon","xem phim điện ảnh/phim truyền hình","6a12"],
+["ออกกำลังกาย","ọok kăm lăng kaai","tập thể dục","6a13"],
+["เล่นกีฬา","lên^ kii laa","chơi thể thao","6a14"],
+["ดื่มกาแฟ","đừưm kaa fee","uống café","6a15"],
+["ไปตลาด","pay tạ-lạat","đi chợ","6a16"],
+["ไปซื้อของ/ไปช้อปปิ้ง","pay xứư khỏong/ pay ch’óop ping^","đi mua đồ/đi shopping","6a17"],
+["ทำอาหาร","thăm aa hảan","nấu ăn","6a18"],
+["ล้างจาน","láang chaan","rửa bát","6a19"],
+["ซักผ้า","xắk ph’aa^","giặt quần áo","6a20"]]},
+{name:"Mở rộng",w:[
+["กิจวัตร","kịt chạ-wắt","hoạt động","6b1"],
+["ประจำวัน","prạ chăm wăn","hàng ngày","6b2"],
+["นั่ง","năng^","ngồi","6b3"],
+["ยืน","yưưn","đứng","6b4"],
+["เดิน","đơơn","đi","6b5"],
+["เดินเล่น","đơơn lên^","đi dạo","6b6"],
+["คุยกัน","khui kăn","nói chuyện","6b7"],
+["อยู่เฉย ๆ","yùu ch’ởơi ch’ởơi","không làm gì","6b8"],
+["อยู่บ้าน","yùu baan^","ở nhà","6b9"],
+["จัดบ้าน","chặt baan^","dọn nhà","6b10"],
+["กวาดบ้าน","kwạat baan^","quét nhà","6b11"],
+["ถูบ้าน","thủu baan^","lau nhà","6b12"],
+["โกนหนวด","kôôn nụat","cạo râu","6b13"],
+["สระผม","xạ ph’ổm","gội đầu","6a6"],
+["หวีผม","wỉi ph’ổm","chải đầu","6b15"],
+["ใส่เสื้อ","xày xưaa^","mặc áo","6b16"],
+["นุ่งกางเกง","nung^ kaang kêêng","mặc quần","6b17"],
+["นุ่งกระโปรง","nung^ krạ prôông","mặc váy","6b18"],
+["ใส่รองเท้า","xày roong tháaw","đi giày/dép","6b19"],
+["ใส่แว่นตา","xày ween^ taa","đeo kính","6b20"],
+["สวมหมวก","xủam mụak","đội mũ","6b21"],
+["ขับรถ","khặp rốt","lái xe","6b22"],
+["ขี่มอเตอร์ไซค์","khìi moo tơơ xay","đi xe máy","6b23"],
+["ขี่จักรยาน","khìi chặk krạ-yaan","đi xe đạp","6b24"],
+["พักเที่ยง","ph’ắk thiang^","nghỉ trưa","6b25"]]}]},
+{n:7,t:"Bạn có mấy anh chị em?",g:[
+{name:"Từ vựng",w:[
+["ลูก (สาว/ชาย)","luuk^ (xảaw/ch’aai)","con (gái/trai)","7a1"],
+["พี่ (สาว/ชาย)","ph’ii^ (xảaw/ch’aai)","chị gái/anh trai","7a2"],
+["น้อง (สาว/ชาย)","nóong (xảaw/ch’aai)","em (gái/trai)","7a3"],
+["พี่น้อง","ph’ii^ nóong","anh chị em","7a4"],
+["ญาติ","yaat^","họ hàng","7a5"],
+["ลุง","lung","bác trai","7a6"],
+["ป้า","paa^","bác gái","7a7"],
+["น้า","náa","dì/cậu","7a8"],
+["อา","aa","cô/chú","7a9"],
+["ลูกพี่ลูกน้อง","luuk^ ph’ii^ luuk^ nóong","anh chị em họ","7a10"],
+["(ลูก) คนโต","(luuk^) khôn tôô","(con) đầu lòng","7a11"],
+["(ลูก) คนกลาง","(luuk^) khôn klaang","(con) giữa","7a12"],
+["(ลูก) คนสุดท้อง/เล็ก","(luuk^) khôn xụt thóong/lếk","(con) út","7a13"],
+["หลาน","lảan","cháu","7a14"],
+["ลูกหลาน","luuk^ lảan","con cháu","7a15"],
+["แต่งงาน","tèeng ngaan","kết hôn","7a16"],
+["สามี","xảa mii","chồng","7a17"],
+["ภรรยา","ph’ăn rá-yaa","vợ","7a18"],
+["เด็ก","đệk","trẻ con","7a19"],
+["ผู้ใหญ่","ph’uu^ yày","người lớn","7a20"]]},
+{name:"Mở rộng",w:[
+["มีครอบครัว","mii khroop^ khruaa","có gia đình","7b1"],
+["โสด","xộôt","độc thân","7b2"],
+["หัวหน้าครอบครัว","hủaa naa^ khroop^ khruaa","chủ gia đình","7b3"],
+["คนรัก/แฟน","khôn rắk/feen","người yêu","7b4"],
+["เคารพ/นับถือ","khau rốp/nắp thửư","kính trọng","7b5"],
+["อบอุ่น","ộp ùn","ấm áp","7b6"],
+["ผูกพัน","ph’ụuk ph’ăn","gắn bó","7b7"],
+["ความสุข","khwaam xụk","hạnh phúc","7b8"],
+["สนิท","xạ-nịt","thân thiết","7b9"],
+["หย่า/เลิกกัน","yàa/lơơk^ kăn","li dị / bỏ nhau","7b10"],
+["เลี้ยงดู","líang đuu","nuôi dưỡng","7b11"],
+["ดูแล","đuu lee","chăm sóc","7b12"],
+["อบรม","ộp rôm","bảo ban","7b13"],
+["สั่งสอน","xằng xỏon","dạy dỗ","7b14"],
+["บุญคุณ","bun khun","công ơn","7b15"],
+["กตัญญู","kạ-tăn yuu","có hiếu","7b16"],
+["ลูกเลี้ยง","luuk^ líang","con riêng","7b17"],
+["แม่/พ่อเลี้ยง","mee^/ph’oo^ líang","bố/mẹ kế","7b18"],
+["ลูกบุญธรรม","luuk^ bun thăm","con nuôi","7b19"],
+["แม่/พ่อบุญธรรม","mee^/ph’oo^ bun thăm","bố/mẹ nuôi","7b20"]]}]}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='the-thai-1',DAYS=[0,1,3,7,14,30],ROUND=20;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+const old=load();
+// c[mã] = {b: mức nhớ 0-5, d: ngày ôn (ms), t: lúc bấm, s: đã học}
+const st={c:old.c||{},l:old.l??1,g:old.g??-1,rev:!!old.rev,showr:!!old.showr,q:old.q||[],i:old.i||0,x:!!old.x,ok:old.ok||0,auto:old.auto??true,v:old.v||'card',m:old.m||0,wi:old.wi||0,pen:!!old.pen,at:old.at||0,
+// h[mã] = {n: số lần viết, ok: số lần viết đúng từ trí nhớ, t}; y[ngày][máy] = {f: thẻ, k: nhớ, w: viết}
+h:old.h||{},y:old.y||{},dev:old.dev||'m'+Math.random().toString(36).slice(2,9)};
+const byId={};for(const l of DECK)for(const g of l.g)for(const w of g.w)byId[w[3]]??=w;
+let flip=false,past=[],dirty=new Set(),touched=false;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const bump=o=>{const y=((st.y[today()]??={})[st.dev]??={f:0,k:0,w:0});for(const k in o)y[k]=Math.max(0,y[k]+o[k]);dirty.add('y')};
+const keep=()=>{st.at=touched?Date.now():st.at;try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const words=()=>{const ls=st.l?DECK.filter(l=>l.n===st.l):DECK,seen=new Set(),o=[];for(const l of ls)l.g.forEach((g,k)=>{if(st.l&&st.g>=0&&st.g!==k)return;for(const w of g.w)if(!seen.has(w[3])){seen.add(w[3]);o.push(w)}});return o};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const seen=id=>st.c[id]?.s,due=id=>seen(id)&&st.c[id].d<=Date.now();
+const waiting=()=>{const w=words().map(w=>w[3]);return[...shuf(w.filter(due)),...w.filter(i=>!seen(i))]};
+function start(all){st.x=!!all;st.q=all?shuf(words().map(w=>w[3])):waiting().slice(0,ROUND);st.i=0;st.ok=0;past=[];flip=false;keep();draw()}
+const long=s=>s.length>13?' long':'';
+function face(){const id=st.q[st.i],w=byId[id];if(!w)return;const n=$('in');n.classList.add('cut');n.classList.toggle('on',flip);
+const [t,r,v]=w,th=c=>`<span class="th ${c}" lang="th">${esc(t)}</span>`,rd=`<span class="rd">${esc(r)}</span>`;
+n.children[0].innerHTML=(st.rev?`<span class="big vi">${esc(v)}</span>`:th('big'+long(t))+(st.showr?rd:''))+'<span class="hint">Chạm để lật</span>';
+n.children[1].innerHTML=th(st.rev?'big'+long(t):'mid')+rd+`<span class="vi">${esc(v)}</span>`;sides();n.offsetWidth;n.classList.remove('cut')}
+function sides(){const n=$('in');n.children[0].ariaHidden=flip;n.children[1].ariaHidden=!flip}
+function acts(){$('act').innerHTML=flip?'<button class="no" data-a="0">Chưa nhớ</button><button data-a="1">Đã nhớ</button>':'<button data-a="f">Lật thẻ</button>';$('undo').disabled=!past.length}
+function turn(){flip=!flip;$('in').classList.toggle('on',flip);sides();acts();const w=byId[st.q[st.i]];$('live').textContent=flip?`${w[0]}, ${w[1]}, ${w[2]}`:'';if(flip&&st.auto)say(w[3])}
+function stats(){const w=words(),n=w.length,k=w.filter(w=>st.c[w[3]]?.b>=3).length,s=w.filter(w=>seen(w[3])).length;
+$('bar').children[0].style.width=100*k/n+'%';$('bar').children[1].style.width=100*(s-k)/n+'%';
+$('cnt').textContent=`${n} từ: ${k} đã thuộc, ${s-k} đang học`;const r=st.q.length-st.i;$('left').textContent=r>0?`Còn ${r} thẻ`:''}
+function draw(){
+for(const b of $('views').children)b.ariaPressed=st.v===b.dataset.v;
+const H=st.v==='hist';$('pick').hidden=$('low').hidden=H;$('hlow').hidden=!H;document.querySelector('#low .opts').hidden=st.v!=='card';
+$('lessons').innerHTML=DECK.map(l=>`<button data-l="${l.n}" aria-pressed="${st.l===l.n}">Bài ${l.n}</button>`).join('')+`<button data-l="0" aria-pressed="${!st.l}">Tất cả</button>`;
+const L=DECK.find(l=>l.n===st.l);$('name').textContent=L?L.t:'Từ vựng của cả 7 bài';
+$('groups').innerHTML=L?`<button data-g="-1" aria-pressed="${st.g<0}">Cả bài</button>`+L.g.map((g,i)=>`<button data-g="${i}" aria-pressed="${st.g===i}">${esc(g.name)}</button>`).join(''):'';
+if(H){hist();return}list();if(st.v==='write')word();else card()}
+function card(){$('write').hidden=$('hist').hidden=true;stats();const end=st.i>=st.q.length;$('play').hidden=end;$('done').hidden=!end;if(!end){face();acts();return}
+const more=waiting().length,D=$('done'),n=st.q.length;
+D.children[0].textContent=n?'Xong lượt này':'Hôm nay hết thẻ cần ôn';
+D.children[1].textContent=(n?`Bạn nhớ được ${st.ok} thẻ. `:'')+(more?`Phần này còn ${more} thẻ chưa học hoặc đến hạn ôn.`:'Các thẻ sẽ tự quay lại khi đến ngày ôn.');
+D.children[2].innerHTML=(more?`<button data-s="0">Học tiếp ${Math.min(more,ROUND)} thẻ</button>`:'')+'<button data-s="1">Ôn lại cả phần này</button>'}
+function mark(id,v){st.c[id]=v;dirty.add('c:'+id);push()}
+function rate(ok){bump({f:1,k:ok?1:0});const id=st.q[st.i],c=st.c[id],now=Date.now();past.push({id,c:c?{...c}:null,q:[...st.q],i:st.i,ok:st.ok,r:ok});if(past.length>50)past.shift();
+if(ok){st.ok++;if(!c?.s||c.d<=now){const b=Math.min((c?.s?c.b:0)+1,5),d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+DAYS[b]);mark(id,{b,d:+d,t:now,s:1})}}
+else{mark(id,{b:0,d:now,t:now,s:1});st.q.splice(Math.min(st.i+5,st.q.length),0,id)}
+st.i++;flip=false;keep();card();list();push()}
+function undo(){const p=past.pop();if(!p)return;bump({f:-1,k:p.r?-1:0});st.q=p.q;st.i=p.i;st.ok=p.ok;mark(p.id,p.c?{...p.c,t:Date.now()}:{b:0,d:0,t:Date.now(),s:0});flip=false;keep();card();list()}
+function list(){const f=s=>s.normalize('NFD').replace(/[\u0300-\u036f^’'-]/g,'').replace(/[đĐ]/g,'d').toLowerCase(),q=f($('q').value.trim());
+const w=words().filter(w=>!q||w.slice(0,3).some(s=>f(s).includes(q)));
+$('list').innerHTML=w.map(w=>{const c=st.c[w[3]];return`<li><button class="say th" lang="th" data-id="${w[3]}" aria-label="Nghe ${esc(w[0])}">${esc(w[0])}</button><span class="m">${esc(w[2])}</span><span class="s">${st.v==='write'?(st.h[w[3]]?`Đã viết ${st.h[w[3]].n} lần`:'Chưa viết'):!c?.s?'Chưa học':c.b>=3?'Đã thuộc':'Đang học'}</span><span class="r">${esc(w[1])}</span></li>`}).join('')||'<li>Không tìm thấy từ nào.</li>'}
+$('lessons').onclick=e=>{const b=e.target.closest('button');if(b){st.l=+b.dataset.l;st.g=-1;ink=[];st.dr=null;shown=false;pickW();warm();start()}};
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b){st.g=+b.dataset.g;ink=[];st.dr=null;shown=false;pickW();warm();start()}};
+$('card').onclick=turn;
+$('act').onclick=e=>{const a=e.target.dataset.a;if(a==='f')turn();else if(a)rate(a==='1')};
+$('done').onclick=e=>{const s=e.target.dataset.s;if(s)start(s==='1')};
+$('undo').onclick=undo;
+$('mix').onclick=()=>{st.q=[...st.q.slice(0,st.i),...shuf(st.q.slice(st.i))];past=[];flip=false;keep();card()};
+$('q').oninput=list;
+for(const k of['rev','showr','auto']){$(k).checked=st[k];$(k).onchange=e=>{st[k]=e.target.checked;flip=false;keep();card()}}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT/.test(e.target.tagName)||$('play').hidden)return;
+if(e.key===' '&&(e.target===document.body||e.target===$('card'))){e.preventDefault();turn()}
+else if(flip&&(e.key==='1'||e.key==='ArrowLeft')){e.preventDefault();rate(false)}
+else if(flip&&(e.key==='2'||e.key==='ArrowRight')){e.preventDefault();rate(true)}});
+// ---- tập viết
+const PAD=$('pad'),cx=PAD.getContext('2d');let ink=[],cur=null,shown=false,raf=0;
+const INK='the-thai-ink';let book={};try{book=JSON.parse(localStorage.getItem(INK))||{}}catch{}
+const keepInk=()=>{try{localStorage.setItem(INK,JSON.stringify(book))}catch{}};
+const pickW=()=>{const i=words().findIndex(w=>!st.h[w[3]]);st.wi=i<0?0:i};
+function fit(t,W,H){cx.font='500 100px "Noto Sans Thai Looped",Thonburi,sans-serif';const m=a=>Math.max(...a.map(x=>cx.measureText(x).width)),opt=[[t]];
+[...t.matchAll(/[\/ ]/g)].forEach(k=>opt.push([t.slice(0,k.index+1).trim(),t.slice(k.index+1).trim()]));
+return opt.map(a=>({a,f:Math.min(W*92/m(a),H*.95/(1.5*a.length))})).sort((x,y)=>y.f-x.f)[0]}
+function pad(){raf=0;const W=PAD.clientWidth,H=PAD.clientHeight,k=devicePixelRatio||1;if(!W)return;if(PAD.width!==Math.round(W*k)){PAD.width=Math.round(W*k);PAD.height=Math.round(H*k)}
+cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,W,H);const w=words()[st.wi],{a,f}=fit(w[0],W,H);cx.font=`500 ${f}px "Noto Sans Thai Looped",Thonburi,sans-serif`;
+const c=cx.measureText('ก').actualBoundingBoxAscent,top=(H-a.length*1.5*f)/2;cx.textAlign='center';
+a.forEach((t,j)=>{const y=top+j*1.5*f+1.12*f;cx.lineWidth=1;cx.strokeStyle='#b9d0d6';for(const q of[y,y-c]){cx.beginPath();cx.moveTo(W*.03,q);cx.lineTo(W*.97,q);cx.stroke()}
+if(!st.m||shown){cx.fillStyle=st.m?'#f3a5a0':'#cfdcdf';cx.fillText(t,W/2,y)}});
+cx.strokeStyle=cx.fillStyle='#0d389e';cx.lineCap=cx.lineJoin='round';const u=W/1000;
+for(const s of cur?[...ink,cur]:ink){if(s.length<6){cx.beginPath();cx.arc(s[0]*u,s[1]*u,3.5*u,0,7);cx.fill();continue}
+for(let i=3;i<s.length;i+=3){cx.lineWidth=(4+s[i+2]*.8)*u;cx.beginPath();const px=i>3?(s[i-6]+s[i-3])/2:s[0],py=i>3?(s[i-5]+s[i-2])/2:s[1],end=i+3>=s.length;cx.moveTo(px*u,py*u);cx.quadraticCurveTo(s[i-3]*u,s[i-2]*u,(end?s[i]:(s[i-3]+s[i])/2)*u,(end?s[i+1]:(s[i-2]+s[i+1])/2)*u);cx.stroke()}}}
+const redraw=()=>raf||=requestAnimationFrame(pad);
+const pt=e=>{const r=PAD.getBoundingClientRect(),k=1000/r.width;return[Math.round((e.clientX-r.left)*k),Math.round((e.clientY-r.top)*k),e.pointerType==='pen'?Math.round(e.pressure*10):4]};
+let pid=null,ptype='';
+PAD.onpointerdown=e=>{if(e.pointerType==='pen'){if(!st.pen){st.pen=true}if(pid!==null&&ptype!=='pen'){cur=null;pid=null}}else if(e.pointerType==='touch'&&st.pen)return;// đã dùng bút thì bỏ qua lòng bàn tay
+if(pid!==null||e.button>0)return;e.preventDefault();pid=e.pointerId;ptype=e.pointerType;try{PAD.setPointerCapture(pid)}catch{}cur=pt(e);redraw()};
+PAD.onpointermove=e=>{if(e.pointerId!==pid||!cur)return;const l=e.getCoalescedEvents?.()||[];for(const q of l.length?l:[e]){const p=pt(q),n=cur.length;if(Math.hypot(p[0]-cur[n-3],p[1]-cur[n-2])>=2)cur.push(...p)}redraw()};
+const up=e=>{if(e.pointerId!==pid)return;pid=null;if(cur){ink.push(cur);cur=null;drawn()}redraw()};PAD.onpointerup=PAD.onpointercancel=up;
+for(const k of['touchstart','touchmove'])PAD.addEventListener(k,e=>e.preventDefault(),{passive:false});
+function drawn(){const id=words()[st.wi][3];st.dr=ink.length?{id,s:ink}:null;keep();wbtn()}
+function wbtn(){const id=words()[st.wi][3];$('wundo').disabled=$('wclear').disabled=!ink.length;$('wlast').disabled=!book[id];
+$('wa').innerHTML=`<button class="side" data-w="prev"${st.wi?'':' disabled'}>Từ trước</button>`+(!st.m?`<button data-w="next">${ink.length?'Lưu, từ tiếp theo':'Từ tiếp theo'}</button>`:!shown?'<button data-w="show">Xem đáp án</button>':'<button class="no" data-w="again">Viết lại</button><button data-w="right">Viết đúng</button>')}
+function word(){$('play').hidden=$('done').hidden=$('hist').hidden=true;$('write').hidden=false;const W=words();st.wi=Math.min(st.wi,W.length-1);const w=W[st.wi],n=W.filter(w=>st.h[w[3]]).length;
+[...$('wmode').children].forEach(b=>b.ariaPressed=+b.dataset.m===st.m);
+$('wth').textContent=w[0];$('wth').hidden=!!st.m&&!shown;$('wrd').textContent=w[1];$('wvi').textContent=w[2];
+$('bar').children[0].style.width=100*n/W.length+'%';$('bar').children[1].style.width=0;$('cnt').textContent=`${W.length} từ: ${n} từ đã tập viết`;$('left').textContent=`Từ ${st.wi+1}/${W.length}`;
+wbtn();redraw();document.fonts?.load('500 60px "Noto Sans Thai Looped"',w[0]).then(redraw,()=>{})}
+function go(d){ink=[];shown=false;st.dr=null;st.wi=(st.wi+d+words().length)%words().length;keep();word()}
+function save(ok){if(!ink.length)return;const id=words()[st.wi][3],h=st.h[id]||{n:0,ok:0},t=Date.now();st.h[id]={n:h.n+1,ok:h.ok+(ok?1:0),t};book[id]={s:ink,t,u:1};keepInk();bump({w:1});dirty.add('h:'+id);dirty.add('i:'+id);keep();push();list()}
+$('wa').onclick=e=>{const a=e.target.dataset.w;if(a==='prev')go(-1);if(a==='next'){save();go(1)}if(a==='show'){shown=true;word()}if(a==='right'){save(1);go(1)}if(a==='again'){save();go(0)}};
+$('wundo').onclick=()=>{ink.pop();drawn();redraw()};$('wclear').onclick=()=>{ink=[];drawn();redraw()};
+$('wlast').onclick=async()=>{const id=words()[st.wi][3];const b=book[id];
+if(words()[st.wi][3]!==id)return;if(b){ink=b.s.map(x=>[...x]);wbtn();redraw()}};
+$('wsay').onclick=()=>say(words()[st.wi][3]);
+$('wmode').onclick=e=>{const m=e.target.dataset.m;if(m){st.m=+m;shown=false;keep();word()}};
+const padRO=new ResizeObserver(redraw);padRO.observe(PAD);
+// ---- lịch sử
+const sum=d=>Object.values(st.y[d]||{}).reduce((a,v)=>({f:a.f+(v.f||0),k:a.k+(v.k||0),w:a.w+(v.w||0)}),{f:0,k:0,w:0});
+const dkey=o=>{const d=new Date();d.setDate(d.getDate()-o);return[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),d]};
+function hist(){$('play').hidden=$('done').hidden=$('write').hidden=true;$('hist').hidden=false;
+const on=o=>{const s=sum(dkey(o)[0]);return s.f+s.w>0};let run=0,o=on(0)?0:1;while(on(o)){run++;o++}
+const all=Object.keys(st.y).sort().reverse().map(d=>[d,sum(d)]).filter(([,s])=>s.f+s.w>0),known=Object.values(st.c).filter(c=>c.b>=3).length;
+$('hist').children[0].innerHTML=[[run,'ngày học liên tiếp'],[Object.values(st.c).filter(c=>c.s).length,'từ đã học thẻ'],[known,'từ đã thuộc'],[Object.keys(st.h).length,'từ đã tập viết']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('');
+const D=Array.from({length:14},(_,i)=>dkey(13-i)),mx=Math.max(1,...D.map(([k])=>{const s=sum(k);return s.f+s.w}));
+$('days').innerHTML=D.map(([k,d])=>{const s=sum(k);return`<div>${s.f+s.w||''}<i style="height:${s.f/mx*76}%"></i><i style="height:${s.w/mx*76}%"></i>${d.getDate()}</div>`}).join('');
+$('days').ariaLabel='Số thẻ và số lần viết trong 14 ngày qua';
+$('log').innerHTML=all.slice(0,90).map(([d,s])=>{const[y,m,n]=d.split('-').map(Number),t=new Date(y,m-1,n).toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'});
+return`<li><b>${d===dkey(0)[0]?'Hôm nay':t[0].toUpperCase()+t.slice(1)}</b><span>${[s.f&&`${s.f} lượt thẻ, nhớ ${s.k}`,s.w&&`viết ${s.w} lần`].filter(Boolean).join('; ')}</span></li>`}).join('')||'<li>Chưa có ngày học nào. Lật thẻ hoặc tập viết một từ để bắt đầu.</li>'}
+// ---- lưu tiến độ theo tài khoản, để vào lại hoặc đổi máy vẫn còn
+const push=()=>{};
+const note=ok=>{$('note').textContent=$('note2').textContent=ok?'Tiến độ được tự lưu trên thiết bị này. Vào lại là học tiếp.':'Trình duyệt đang chặn lưu dữ liệu (có thể do duyệt web riêng tư), nên tiến độ sẽ mất khi đóng trang.'};
+function merge(r){let ch=false;for(const k of['c','h'])for(const i in r[k]||{})if(byId[i]&&(r[k][i].t||0)>(st[k][i]?.t||0)){st[k][i]={...r[k][i]};ch=true}
+for(const d in r.y||{})for(const m in r.y[d])if(!st.y[d]?.[m]||m!==st.dev){const a=(st.y[d]??={}),b=r.y[d][m];if(JSON.stringify(a[m])!==JSON.stringify(b)){a[m]={...b};ch=true}}
+return ch}
+const canSave=()=>{try{localStorage.setItem('thu','1');localStorage.removeItem('thu');return true}catch{return false}};
+note(canSave());navigator.storage?.persist?.().catch(()=>{});
+addEventListener('visibilitychange',()=>{if(document.hidden)keep()});addEventListener('pagehide',()=>keep());
+$('out').onclick=async()=>{const f=new File([JSON.stringify({app:'the-thai',c:st.c,h:st.h,y:st.y,ink:book})],'tu-vung-thai-'+today()+'.json',{type:'application/json'});
+if(navigator.canShare?.({files:[f]})&&navigator.maxTouchPoints>1){try{await navigator.share({files:[f]})}catch{}return}
+const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('inp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=JSON.parse(await f.text());if(r.app!=='the-thai')throw 0;merge(r);for(const i in r.ink||{})if(byId[i]&&Array.isArray(r.ink[i].s)&&(r.ink[i].t||0)>(book[i]?.t||0))book[i]=r.ink[i];keepInk();keep();hist();$('bmsg').textContent='Đã khôi phục tiến độ từ file.'}catch{$('bmsg').textContent='File này không phải file sao lưu của app.'}};
+for(const k of['pointerdown','keydown'])addEventListener(k,()=>touched=true,true);
+// ---- âm thanh: a/1.json ... a/7.json, mỗi file là {mã thẻ: mp3 dạng base64} của một bài
+const au=new Audio(),packs={},urls={};let want=null;
+const pack=n=>packs[n]??=fetch("a/"+n+".json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete packs[n];throw e});
+const urlOf=(p,id)=>urls[id]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(p[id]),c=>c.charCodeAt(0))],{type:"audio/mpeg"}));
+const machine=id=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(byId[id][0].replace(/[()]/g," ").replace(/\//g,", "));u.lang="th-TH";u.rate=.85;speechSynthesis.speak(u)};
+async function say(id){want=id;try{const u=urls[id]||urlOf(await pack(id[0]),id);if(want!==id)return;au.src=u;await au.play()}catch(e){if(e.name!=="AbortError"&&want===id)machine(id)}}
+const warm=()=>{for(const l of st.l?[st.l]:DECK.map(l=>l.n))pack(l).catch(()=>{})};
+$('say').onclick=()=>say(st.q[st.i]);
+$('list').onclick=e=>{const b=e.target.closest('.say');if(b)say(b.dataset.id)};
+$('views').onclick=e=>{const v=e.target.dataset.v;if(!v)return;st.v=v;flip=false;if(v==='write'&&!st.dr)pickW();keep();draw()};
+if(st.dr?.id===words()[st.wi]?.[3])ink=st.dr.s;else st.dr=null;
+if(st.q.length&&st.q.every(i=>byId[i])&&st.i<st.q.length)draw();else start();
+warm();
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
